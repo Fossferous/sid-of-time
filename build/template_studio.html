@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SID OF TIME // Complete 82-Track CBM-64 MOS 6581/8580 OST Workstation</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 md:p-6 select-none">
+  <div class="max-w-6xl mx-auto space-y-4">
+
+    <!-- Top Header & Mode Switcher -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">CBM-64 // SID V2</span>
+          <h1 class="text-lg font-bold tracking-tight text-[var(--foreground)]">SID OF TIME — Complete 82-Track Ocarina of Time CBM-64 OST</h1>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+          PolyBLEP band-limited MOS 6581 / 8580 DSP &bull; 12.5 kHz C64 analog RC stage &bull; All 82 OST Tracks (54.6 min) &bull; Real 6502 PSID v2
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="tabDeckBtn" onclick="switchTab('deck')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition">
+          82-Track OST Deck &amp; Tracker
+        </button>
+        <button id="tabOcarinaBtn" onclick="switchTab('ocarina')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition">
+          Interactive C64 Ocarina (12 Songs)
+        </button>
+      </div>
+    </div>
+
+    <!-- Master Transport & Hardware Chip Bar -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Transport Controls -->
+        <div class="flex items-center gap-2">
+          <button onclick="prevTrack()" title="Previous Track" class="px-2.5 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-mono font-semibold hover:opacity-80 transition">
+            |&lt;
+          </button>
+          <button id="playPauseBtn" onclick="togglePlay()" class="px-5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold tracking-wide shadow-sm hover:opacity-90 transition flex items-center gap-2">
+            <span id="playIcon">&#9654;</span>
+            <span id="playLabel">PLAY SID</span>
+          </button>
+          <button onclick="nextTrack()" title="Next Track" class="px-2.5 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-mono font-semibold hover:opacity-80 transition">
+            &gt;|
+          </button>
+          <div class="ml-2">
+            <div id="nowPlayingTitle" class="text-sm font-bold text-[var(--foreground)]">Loading SID payload...</div>
+            <div id="nowPlayingSub" class="text-xs text-[var(--muted-foreground)]">50.125 Hz PAL Raster IRQ</div>
+          </div>
+        </div>
+
+        <!-- Hardware Model / Clock / Auto-Next / Room Air / Export Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="autoNextBtn" onclick="toggleAutoNext()" title="Toggle Continuous 82-Track Album Auto-Advance vs Loop Single Track" class="px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-mono font-semibold hover:opacity-90 transition">
+            AUTO-NEXT
+          </button>
+
+          <div class="flex items-center rounded-lg border border-[var(--border)] overflow-hidden text-xs font-mono">
+            <button id="chip6581Btn" onclick="setChipModel('6581')" class="px-2.5 py-1.5 font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition">
+              MOS 6581
+            </button>
+            <button id="chip8580Btn" onclick="setChipModel('8580')" class="px-2.5 py-1.5 font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] transition">
+              MOS 8580
+            </button>
+          </div>
+
+          <div class="flex items-center rounded-lg border border-[var(--border)] overflow-hidden text-xs font-mono">
+            <button id="clkPalBtn" onclick="setClockMode('PAL')" class="px-2.5 py-1.5 font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition">
+              PAL 50Hz
+            </button>
+            <button id="clkNtscBtn" onclick="setClockMode('NTSC')" class="px-2.5 py-1.5 font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] transition">
+              NTSC 60Hz
+            </button>
+          </div>
+
+          <button id="roomAirBtn" onclick="toggleRoomAir()" title="Toggle 2-Tap Damped CRT Studio Room Air" class="px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-mono font-semibold hover:opacity-90 transition">
+            CRT AIR
+          </button>
+
+          <button onclick="exportCurrentPSID()" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-mono font-semibold hover:opacity-80 transition">
+            &#8681; .SID (6502)
+          </button>
+          <button id="wavExportBtn" onclick="exportCurrentWAV()" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-mono font-semibold hover:opacity-80 transition">
+            &#8681; .WAV
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrubber Timeline + Master Output Volume -->
+      <div class="flex flex-wrap items-center gap-3">
+        <span id="timeElapsed" class="text-xs font-mono text-[var(--muted-foreground)] w-10">0:00</span>
+        <input id="seekSlider" type="range" min="0" max="1000" value="0" oninput="onSeekInput(this.value)" class="flex-1 min-w-[160px] accent-[var(--primary)] cursor-pointer h-2 rounded-lg" />
+        <span id="timeTotal" class="text-xs font-mono text-[var(--muted-foreground)] w-10 text-right">0:00</span>
+
+        <div class="flex items-center gap-2 pl-3 border-l border-[var(--border)]">
+          <button id="masterMuteBtn" onclick="toggleMasterMute()" title="Mute / Unmute Master Output (M)" class="p-1.5 rounded-lg bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)] hover:opacity-80 transition">
+            <svg id="studioVolOn" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+            <svg id="studioVolOff" class="w-4 h-4 hidden text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+          </button>
+          <input id="masterVolSlider" type="range" min="0" max="100" value="85" title="Master Output Volume (85%)" oninput="onMasterVolInput(this.value)" class="w-24 sm:w-28 accent-[var(--primary)] cursor-pointer h-2 rounded-lg" />
+          <span id="masterVolLabel" class="text-xs font-mono font-semibold text-[var(--foreground)] w-9 text-right">85%</span>
+        </div>
+
+        <span id="frameCounter" class="text-xs font-mono text-[var(--muted-foreground)] hidden md:inline w-24 text-right">FRM 0000</span>
+      </div>
+      <div id="statusToast" class="text-xs font-mono text-[var(--primary)] hidden"></div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 1: 9-TRACK SID DECK, 3-VOICE OSCILLOSCOPES & GOATTRACKER     -->
+    <!-- ================================================================= -->
+    <div id="deckView" class="space-y-4">
+
+      <!-- 3 Hardware SID Voices + Master Filter Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+        <!-- Voice 1 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-xs font-mono font-bold text-[var(--foreground)]">VOICE 1 &bull; $D400</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Unfiltered Lead / PWM / Vib</div>
+            </div>
+            <div class="flex items-center gap-1">
+              <button id="muteV0" onclick="toggleMute(0)" class="px-2 py-1 rounded text-xs font-mono font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">M</button>
+              <button id="soloV0" onclick="toggleSolo(0)" class="px-2 py-1 rounded text-xs font-mono font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">S</button>
+            </div>
+          </div>
+          <canvas id="scopeV0" width="240" height="58" class="w-full h-14 rounded-lg border border-[var(--border)]"></canvas>
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span id="noteV0" class="font-bold text-[var(--foreground)]">---</span>
+            <span id="wfV0" class="text-[var(--muted-foreground)]">PUL $41</span>
+            <span id="pwV0" class="text-[var(--muted-foreground)]">PW 50%</span>
+          </div>
+        </div>
+
+        <!-- Voice 2 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-xs font-mono font-bold text-[var(--foreground)]">VOICE 2 &bull; $D407</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Score-Exact Harp &amp; 50Hz Arps</div>
+            </div>
+            <div class="flex items-center gap-1">
+              <button id="muteV1" onclick="toggleMute(1)" class="px-2 py-1 rounded text-xs font-mono font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">M</button>
+              <button id="soloV1" onclick="toggleSolo(1)" class="px-2 py-1 rounded text-xs font-mono font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">S</button>
+            </div>
+          </div>
+          <canvas id="scopeV1" width="240" height="58" class="w-full h-14 rounded-lg border border-[var(--border)]"></canvas>
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span id="noteV1" class="font-bold text-[var(--foreground)]">---</span>
+            <span id="wfV1" class="text-[var(--muted-foreground)]">ARP $41</span>
+            <span id="pwV1" class="text-[var(--muted-foreground)]">PW 50%</span>
+          </div>
+        </div>
+
+        <!-- Voice 3 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-xs font-mono font-bold text-[var(--foreground)]">VOICE 3 &bull; $D40E</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Multiplex Bass + Soft Perc</div>
+            </div>
+            <div class="flex items-center gap-1">
+              <button id="muteV2" onclick="toggleMute(2)" class="px-2 py-1 rounded text-xs font-mono font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">M</button>
+              <button id="soloV2" onclick="toggleSolo(2)" class="px-2 py-1 rounded text-xs font-mono font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">S</button>
+            </div>
+          </div>
+          <canvas id="scopeV2" width="240" height="58" class="w-full h-14 rounded-lg border border-[var(--border)]"></canvas>
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span id="noteV2" class="font-bold text-[var(--foreground)]">---</span>
+            <span id="wfV2" class="text-[var(--muted-foreground)]">SAW $21</span>
+            <span id="roleV2" class="text-[var(--muted-foreground)]">BASS</span>
+          </div>
+        </div>
+
+        <!-- Multimode Resonant Filter ($D415-$D418) -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-xs font-mono font-bold text-[var(--foreground)]">FILTER &bull; $D415–18</div>
+              <div id="filterReadout" class="text-xs text-[var(--muted-foreground)]">LP &bull; Cutoff 1200 Hz</div>
+            </div>
+            <button id="filterAutoBtn" onclick="toggleFilterManual()" class="px-2 py-1 rounded text-xs font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+              AUTO
+            </button>
+          </div>
+          <canvas id="scopeMaster" width="240" height="58" class="w-full h-14 rounded-lg border border-[var(--border)]"></canvas>
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-xs font-mono">
+              <span class="text-[var(--muted-foreground)] w-8">CUT</span>
+              <input id="cutoffSlider" type="range" min="60" max="2047" value="900" oninput="onManualFilterChange()" class="flex-1 accent-[var(--primary)] h-1.5 cursor-pointer" />
+              <span class="text-[var(--muted-foreground)] w-8 text-right">RES</span>
+              <input id="resSlider" type="range" min="0" max="15" value="6" oninput="onManualFilterChange()" class="w-16 accent-[var(--primary)] h-1.5 cursor-pointer" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Split: 82-Track Complete OST Music Disk List + GoatTracker & $D400 Hex Matrix -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left: 82-Track Selector -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h2 class="text-sm font-bold text-[var(--foreground)]">C64 Music Disk — Complete 82-Track OST</h2>
+            <span id="filteredCountBadge" class="text-xs font-mono text-[var(--muted-foreground)]">82 / 82 TRACKS &bull; LOAD "$1000",8,1</span>
+          </div>
+
+          <!-- Instant Search & Category Filters -->
+          <div class="space-y-2">
+            <input id="studioSearchInput" type="text" placeholder="Search 82 OST tracks by title, #, chip (6581/8580), or region..." oninput="buildTrackListUI()" class="w-full px-3 py-1.5 rounded-lg bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] text-xs focus:outline-none focus:border-[var(--primary)]" />
+            <div id="studioCatBar" class="flex flex-wrap items-center gap-1.5"></div>
+          </div>
+
+          <div id="trackListContainer" class="max-h-[460px] overflow-y-auto pr-1 space-y-1.5"></div>
+
+          <!-- Selected Track Liner Notes -->
+          <div class="p-3 rounded-lg bg-[var(--secondary)] border border-[var(--border)] space-y-2">
+            <div id="trackDescText" class="text-xs text-[var(--foreground)] leading-relaxed"></div>
+            <div id="trackTechBadges" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Right: Live GoatTracker Pattern Matrix + $D400-$D418 Register Dump -->
+        <div class="lg:col-span-5 space-y-4">
+          <!-- GoatTracker Pattern View -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold text-[var(--foreground)]">50Hz SID Tracker Monitor</h2>
+              <span id="trackerSpeedBadge" class="text-xs font-mono text-[var(--muted-foreground)]">IRQ 50.12 Hz</span>
+            </div>
+            <div class="grid grid-cols-12 text-xs font-mono font-bold text-[var(--muted-foreground)] border-b border-[var(--border)] pb-1 px-2">
+              <span class="col-span-2">FRM</span>
+              <span class="col-span-3">V1 LEAD</span>
+              <span class="col-span-3">V2 ACC</span>
+              <span class="col-span-4">V3 BAS/PRC</span>
+            </div>
+            <div id="trackerRowsBox" class="font-mono text-xs space-y-0.5 overflow-hidden py-1"></div>
+          </div>
+
+          <!-- Live 25-Byte $D400-$D418 SID Register Matrix -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold text-[var(--foreground)]">MOS SID Register Map ($D400–$D418)</h2>
+              <span id="ramRangeBadge" class="text-xs font-mono text-[var(--muted-foreground)]">$1000–$7156</span>
+            </div>
+            <div id="hexDumpGrid" class="grid grid-cols-5 gap-1.5 font-mono text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 2: INTERACTIVE N64-TO-C64 SID OCARINA JAM SYNTH (12 SONGS)   -->
+    <!-- ================================================================= -->
+    <div id="ocarinaView" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left: Playable C64 SID Ocarina Pad -->
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h2 class="text-base font-bold text-[var(--foreground)]">C64 SID Ocarina Synthesizer</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Play with Mouse or Keyboard (Space/Z, Arrows or W/A/S/D/F &bull; Shift = +1 semi)</p>
+            </div>
+            <select id="ocarinaPatchSelect" onchange="setOcarinaPatch(this.value)" class="px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)] text-xs font-mono">
+              <option value="pwm">6581 Breathy PWM Ocarina</option>
+              <option value="crystal">8580 Tri+Pulse Crystal</option>
+              <option value="ring">6581 Octave Ring-Mod Chime</option>
+              <option value="brass">Huelsbeck Saw+PWM Lead</option>
+            </select>
+          </div>
+
+          <!-- 5-Button N64 Ocarina Diamond + A Button Layout -->
+          <div class="py-4 flex flex-col items-center justify-center gap-3 bg-[var(--secondary)] rounded-xl border border-[var(--border)]">
+            <!-- C-Up (D5) -->
+            <button data-obtn="4" onmousedown="pressOcarinaBtn(4, event)" onmouseup="releaseOcarinaBtn()" onmouseleave="releaseOcarinaBtn()" ontouchstart="pressOcarinaBtn(4, event)" ontouchend="releaseOcarinaBtn()" class="ocarina-pad w-24 h-14 rounded-xl bg-[var(--card)] border-2 border-[var(--border)] shadow-sm flex flex-col items-center justify-center hover:border-[var(--primary)] active:scale-95 transition">
+              <span class="text-xs font-bold text-[var(--foreground)]">&#9650; C-UP</span>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">D5 [W / &#8593;]</span>
+            </button>
+
+            <!-- C-Left (B4) & C-Right (A4) -->
+            <div class="flex items-center gap-10">
+              <button data-obtn="3" onmousedown="pressOcarinaBtn(3, event)" onmouseup="releaseOcarinaBtn()" onmouseleave="releaseOcarinaBtn()" ontouchstart="pressOcarinaBtn(3, event)" ontouchend="releaseOcarinaBtn()" class="ocarina-pad w-24 h-14 rounded-xl bg-[var(--card)] border-2 border-[var(--border)] shadow-sm flex flex-col items-center justify-center hover:border-[var(--primary)] active:scale-95 transition">
+                <span class="text-xs font-bold text-[var(--foreground)]">&#9664; C-LEFT</span>
+                <span class="text-xs font-mono text-[var(--muted-foreground)]">B4 [D / &#8592;]</span>
+              </button>
+              <button data-obtn="2" onmousedown="pressOcarinaBtn(2, event)" onmouseup="releaseOcarinaBtn()" onmouseleave="releaseOcarinaBtn()" ontouchstart="pressOcarinaBtn(2, event)" ontouchend="releaseOcarinaBtn()" class="ocarina-pad w-24 h-14 rounded-xl bg-[var(--card)] border-2 border-[var(--border)] shadow-sm flex flex-col items-center justify-center hover:border-[var(--primary)] active:scale-95 transition">
+                <span class="text-xs font-bold text-[var(--foreground)]">C-RIGHT &#9654;</span>
+                <span class="text-xs font-mono text-[var(--muted-foreground)]">A4 [F / &#8594;]</span>
+              </button>
+            </div>
+
+            <!-- C-Down (F4) & A Button (D4) -->
+            <div class="flex items-center gap-4">
+              <button data-obtn="0" onmousedown="pressOcarinaBtn(0, event)" onmouseup="releaseOcarinaBtn()" onmouseleave="releaseOcarinaBtn()" ontouchstart="pressOcarinaBtn(0, event)" ontouchend="releaseOcarinaBtn()" class="ocarina-pad w-28 h-14 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm flex flex-col items-center justify-center hover:opacity-90 active:scale-95 transition">
+                <span class="text-xs font-bold">A BUTTON</span>
+                <span class="text-xs font-mono opacity-90">D4 [Space / Z]</span>
+              </button>
+              <button data-obtn="1" onmousedown="pressOcarinaBtn(1, event)" onmouseup="releaseOcarinaBtn()" onmouseleave="releaseOcarinaBtn()" ontouchstart="pressOcarinaBtn(1, event)" ontouchend="releaseOcarinaBtn()" class="ocarina-pad w-24 h-14 rounded-xl bg-[var(--card)] border-2 border-[var(--border)] shadow-sm flex flex-col items-center justify-center hover:border-[var(--primary)] active:scale-95 transition">
+                <span class="text-xs font-bold text-[var(--foreground)]">&#9660; C-DOWN</span>
+                <span class="text-xs font-mono text-[var(--muted-foreground)]">F4 [S / &#8595;]</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Staff Buffer & Song Recognition Readout -->
+          <div class="p-3 rounded-lg bg-[var(--secondary)] border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[var(--muted-foreground)]">Played Notes Buffer:</span>
+              <button onclick="clearOcarinaBuffer()" class="text-xs font-mono text-[var(--muted-foreground)] underline hover:text-[var(--foreground)]">Reset</button>
+            </div>
+            <div id="ocarinaHistoryRow" class="flex items-center gap-1.5 min-h-[28px] flex-wrap font-mono text-xs">
+              <span class="text-[var(--muted-foreground)]">Play a sacred melody...</span>
+            </div>
+            <div id="ocarinaMatchBanner" class="text-xs font-bold text-[var(--primary)] hidden"></div>
+          </div>
+        </div>
+
+        <!-- Right: All 12 Canonical Ocarina of Time Songs Reference & Auto-Play -->
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-sm space-y-3">
+          <div>
+            <h2 class="text-base font-bold text-[var(--foreground)]">12 Sacred Ocarina Songs (Auto-Perform on SID)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Click any song to hear it performed with canonical N64 PAL frame timings through the C64 SID chip, or play its buttons yourself!</p>
+          </div>
+          <div id="ocarinaSongsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // Embedded Gzipped Binary Payload (82 Tracks + 6502 PSIDv2 Driver Template)
+    // =========================================================================
+    const PACKED_GZIP_B64 = "__SID_BUNDLE_GZIP_B64__";
+
+    const PAL_CLOCK = 985248.0;
+    const NTSC_CLOCK = 1022727.0;
+    const PAL_FPS = 50.124542;
+    const NTSC_FPS = 60.098814;
+
+    const ATTACK_TIMES = [0.002,0.008,0.016,0.024,0.038,0.056,0.068,0.080,0.100,0.250,0.500,0.800,1.0,3.0,5.0,8.0];
+    const DECAY_TIMES  = [0.006,0.024,0.048,0.072,0.114,0.168,0.204,0.240,0.300,0.750,1.500,2.400,3.0,9.0,15.0,24.0];
+    const NOTE_NAMES   = ["C-","C#","D-","D#","E-","F-","F#","G-","G#","A-","A#","B-"];
+
+    const REG_LABELS = [
+      "V1 FL","V1 FH","V1 PL","V1 PH","V1 CT","V1 AD","V1 SR",
+      "V2 FL","V2 FH","V2 PL","V2 PH","V2 CT","V2 AD","V2 SR",
+      "V3 FL","V3 FH","V3 PL","V3 PH","V3 CT","V3 AD","V3 SR",
+      "FC LO","FC HI","RES/R","MD/VL"
+    ];
+
+    // Canonical 12 Ocarina of Time songs extracted directly from zeldaret/oot (PAL 50Hz frame lengths!)
+    // Buttons: 0=A (D4=62), 1=C-Down (F4=65), 2=C-Right (A4=69), 3=C-Left (B4=71), 4=C-Up (D5=74)
+    const BTN_LABELS = ["A", "v", ">", "<", "^"];
+    const BTN_MIDI   = [62, 65, 69, 71, 74];
+    const OCARINA_SONGS = [
+      { name: "Zelda's Lullaby",    btns: [3,4,2,3,4,2],     notes: [[71,42],[74,21],[69,65],[71,42],[74,21],[69,83]] },
+      { name: "Epona's Song",       btns: [4,3,2,4,3,2],     notes: [[74,15],[71,15],[69,60],[74,15],[71,15],[69,95]] },
+      { name: "Saria's Song",       btns: [1,2,3,1,2,3],     notes: [[65,14],[69,14],[71,28],[65,14],[69,14],[71,90]] },
+      { name: "Sun's Song",         btns: [2,1,4,2,1,4],     notes: [[69,10],[65,10],[74,25],[0,9],[69,10],[65,10],[74,85]] },
+      { name: "Song of Time",       btns: [2,0,1,2,0,1],     notes: [[69,26],[62,54],[65,28],[69,26],[62,54],[65,83]] },
+      { name: "Song of Storms",     btns: [0,1,4,0,1,4],     notes: [[62,9],[65,9],[74,37],[62,9],[65,9],[74,75]] },
+      { name: "Minuet of Forest",   btns: [0,4,3,2,3,2],     notes: [[62,15],[74,15],[71,60],[69,15],[71,15],[69,95]] },
+      { name: "Bolero of Fire",     btns: [1,0,1,0,2,1,2,1], notes: [[65,12],[62,13],[65,12],[62,13],[69,12],[65,13],[69,12],[65,90]] },
+      { name: "Serenade of Water",  btns: [0,1,2,2,3],       notes: [[62,30],[65,30],[69,27],[0,3],[69,30],[71,95]] },
+      { name: "Requiem of Spirit",  btns: [0,1,0,2,1,0],     notes: [[62,37],[65,19],[62,19],[69,37],[65,38],[62,100]] },
+      { name: "Nocturne of Shadow", btns: [3,2,2,0,3,2,1],   notes: [[71,30],[69,27],[0,3],[69,15],[62,15],[71,15],[69,15],[65,95]] },
+      { name: "Prelude of Light",   btns: [4,2,4,2,3,4],     notes: [[74,12],[69,38],[74,12],[69,13],[71,12],[74,60]] }
+    ];
+
+    // =========================================================================
+    // V2 Studio-Grade PolyBLEP Band-Limited MOS 6581 / 8580 SID DSP Synthesizer
+    // =========================================================================
+    class JS_SIDChip {
+      constructor(sampleRate, model = "6581", clock = PAL_CLOCK) {
+        this.sampleRate = sampleRate;
+        this.model = model;
+        this.clock = clock;
+        this.regs = new Uint8Array(25);
+        this.phase = new Float64Array(3);
+        this.lfsr = new Int32Array([0x7FFFF8, 0x7FFFF8, 0x7FFFF8]);
+        this.noiseOut = new Float32Array(3);
+        this.prevBit19 = new Uint8Array(3);
+        this.envLevel = new Float32Array(3);
+        this.envState = new Uint8Array(3);
+        this.prevGate = new Uint8Array(3);
+        this.lp = 0.0;
+        this.bp = 0.0;
+        this.outLp = 0.0;
+        this.dcX = 0.0;
+        this.dcY = 0.0;
+        this.enableRoomAir = true;
+        this.muteMask = [false, false, false];
+        this.soloVoice = -1;
+        this.manualFilter = false;
+        this.manualCutoff = 900;
+        this.manualRes = 6;
+
+        // Ring buffers for live UI oscilloscopes
+        this.scopeV = [new Float32Array(256), new Float32Array(256), new Float32Array(256)];
+        this.scopeM = new Float32Array(256);
+        this.scopePtr = 0;
+
+        this.updateRates(sampleRate);
+      }
+
+      updateRates(sr) {
+        this.sampleRate = sr;
+        this.attStep = new Float64Array(16);
+        this.decMul = new Float64Array(16);
+        for (let i = 0; i < 16; i++) {
+          this.attStep[i] = 1.0 / Math.max(1.0, ATTACK_TIMES[i] * sr);
+          this.decMul[i] = Math.exp(-4.2 / Math.max(1.0, DECAY_TIMES[i] * sr));
+        }
+        const rcCut = Math.min(12500.0, sr * 0.42);
+        this.outLpAlpha = 1.0 - Math.exp(-2.0 * Math.PI * rcCut / sr);
+        this.tap1Delay = Math.max(1, Math.floor(0.023 * sr));
+        this.echoLen = Math.max(this.tap1Delay + 2, Math.floor(0.039 * sr));
+        this.echoBuf = new Float32Array(this.echoLen);
+        this.echoPos = 0;
+        this.echoLp = 0.0;
+      }
+
+      reset() {
+        this.regs.fill(0);
+        this.phase.fill(0);
+        this.lfsr.set([0x7FFFF8, 0x7FFFF8, 0x7FFFF8]);
+        this.noiseOut.fill(0);
+        this.prevBit19.fill(0);
+        this.envLevel.fill(0);
+        this.envState.fill(0);
+        this.prevGate.fill(0);
+        this.lp = 0.0;
+        this.bp = 0.0;
+        this.outLp = 0.0;
+        this.dcX = 0.0;
+        this.dcY = 0.0;
+        this.echoBuf.fill(0);
+        this.echoPos = 0;
+        this.echoLp = 0.0;
+      }
+
+      writeReg(reg, val) {
+        if (reg < 0 || reg >= 25) return;
+        val &= 0xFF;
+        this.regs[reg] = val;
+        if (reg === 4 || reg === 11 || reg === 18) {
+          const v = (reg / 7) | 0;
+          const gate = val & 1;
+          if (gate && !this.prevGate[v]) {
+            this.envState[v] = 1;
+          } else if (!gate && this.prevGate[v]) {
+            this.envState[v] = 0;
+          }
+          this.prevGate[v] = gate;
+          if (val & 0x08) {
+            this.phase[v] = 0;
+            this.lfsr[v] = 0x7FFFF8;
+          }
+        }
+      }
+
+      renderChunk(outArr, offset, count, recordScopes = true) {
+        const regs = this.regs;
+        const sr = this.sampleRate;
+        const cps = this.clock / sr;
+        const is6581 = (this.model === "6581");
+        const inv24 = 1.0 / 16777216.0;
+
+        const f0 = (regs[0] | (regs[1] << 8)) * cps;
+        const f1 = (regs[7] | (regs[8] << 8)) * cps;
+        const f2 = (regs[14] | (regs[15] << 8)) * cps;
+        const dt0 = f0 * inv24, dt1 = f1 * inv24, dt2 = f2 * inv24;
+
+        const pw0 = Math.max(0.03, Math.min(0.97, (regs[2] | ((regs[3] & 0x0F) << 8)) / 4096.0));
+        const pw1 = Math.max(0.03, Math.min(0.97, (regs[9] | ((regs[10] & 0x0F) << 8)) / 4096.0));
+        const pw2 = Math.max(0.03, Math.min(0.97, (regs[16] | ((regs[17] & 0x0F) << 8)) / 4096.0));
+
+        const c0 = regs[4], c1 = regs[11], c2 = regs[18];
+
+        const att0 = this.attStep[(regs[5] >> 4) & 0x0F], dec0 = this.decMul[regs[5] & 0x0F];
+        const sus0 = ((regs[6] >> 4) & 0x0F) / 15.0, rel0 = this.decMul[regs[6] & 0x0F];
+
+        const att1 = this.attStep[(regs[12] >> 4) & 0x0F], dec1 = this.decMul[regs[12] & 0x0F];
+        const sus1 = ((regs[13] >> 4) & 0x0F) / 15.0, rel1 = this.decMul[regs[13] & 0x0F];
+
+        const att2 = this.attStep[(regs[19] >> 4) & 0x0F], dec2 = this.decMul[regs[19] & 0x0F];
+        const sus2 = ((regs[20] >> 4) & 0x0F) / 15.0, rel2 = this.decMul[regs[20] & 0x0F];
+
+        const fcRaw = this.manualFilter ? this.manualCutoff : ((regs[21] & 0x07) | (regs[22] << 3));
+        const fcNorm = fcRaw / 2047.0;
+        let cutoffHz;
+        if (is6581) {
+          const sCurve = 0.5 - 0.5 * Math.cos(Math.PI * Math.pow(fcNorm, 1.15));
+          cutoffHz = 55.0 + 10500.0 * sCurve;
+        } else {
+          cutoffHz = 35.0 + 11500.0 * Math.pow(fcNorm, 1.40);
+        }
+        this.lastCutoffHz = cutoffHz;
+
+        const svfF = 2.0 * Math.sin(Math.PI * Math.min(cutoffHz, sr * 0.40) / (sr * 2.0));
+        const resNib = this.manualFilter ? this.manualRes : ((regs[23] >> 4) & 0x0F);
+        const svfQ = is6581
+          ? Math.max(0.32, 1.40 - (resNib / 15.0) * 1.02)
+          : Math.max(0.24, 1.35 - (resNib / 15.0) * 1.06);
+
+        const filt0 = !!(regs[23] & 1), filt1 = !!(regs[23] & 2), filt2 = !!(regs[23] & 4);
+        const modeLP = !!(regs[24] & 0x10), modeBP = !!(regs[24] & 0x20), modeHP = !!(regs[24] & 0x40);
+        const v3Off = !!(regs[24] & 0x80);
+        const masterVol = (regs[24] & 0x0F) / 15.0;
+
+        const en0 = this.soloVoice >= 0 ? (this.soloVoice === 0) : !this.muteMask[0];
+        const en1 = this.soloVoice >= 0 ? (this.soloVoice === 1) : !this.muteMask[1];
+        const en2 = this.soloVoice >= 0 ? (this.soloVoice === 2) : !this.muteMask[2];
+
+        let p0 = this.phase[0], p1 = this.phase[1], p2 = this.phase[2];
+        let l0 = this.lfsr[0], l1 = this.lfsr[1], l2 = this.lfsr[2];
+        let n0 = this.noiseOut[0], n1 = this.noiseOut[1], n2 = this.noiseOut[2];
+        let b0 = this.prevBit19[0], b1 = this.prevBit19[1], b2 = this.prevBit19[2];
+        let e0 = this.envLevel[0], e1 = this.envLevel[1], e2 = this.envLevel[2];
+        let es0 = this.envState[0], es1 = this.envState[1], es2 = this.envState[2];
+        let lp = this.lp, bp = this.bp, outLp = this.outLp, dcX = this.dcX, dcY = this.dcY;
+        const outAlpha = this.outLpAlpha;
+        const echoBuf = this.echoBuf, echoLen = this.echoLen, tap1Off = echoLen - this.tap1Delay;
+        let echoPos = this.echoPos, echoLp = this.echoLp;
+        const roomOn = this.enableRoomAir;
+
+        for (let i = 0; i < count; i++) {
+          p0 += f0; let w0 = false; if (p0 >= 16777216.0) { p0 -= 16777216.0 * ((p0 * inv24) | 0); w0 = true; }
+          p1 += f1; let w1 = false; if (p1 >= 16777216.0) { p1 -= 16777216.0 * ((p1 * inv24) | 0); w1 = true; }
+          p2 += f2; let w2 = false; if (p2 >= 16777216.0) { p2 -= 16777216.0 * ((p2 * inv24) | 0); w2 = true; }
+
+          if (w2 && (c0 & 2)) p0 = 0;
+          if (w0 && (c1 & 2)) p1 = 0;
+          if (w1 && (c2 & 2)) p2 = 0;
+
+          const ip0 = p0 | 0, ip1 = p1 | 0, ip2 = p2 | 0;
+
+          const nb0 = (ip0 >> 19) & 1;
+          if (nb0 && !b0) {
+            const bit = ((l0 >> 22) ^ (l0 >> 17)) & 1;
+            l0 = ((l0 << 1) | bit) & 0x7FFFFF;
+            const nv = (((l0>>20)&1)<<7)|(((l0>>18)&1)<<6)|(((l0>>14)&1)<<5)|(((l0>>11)&1)<<4)|(((l0>>9)&1)<<3)|(((l0>>5)&1)<<2)|(((l0>>2)&1)<<1)|(l0&1);
+            n0 = (nv / 127.5) - 1.0;
+          }
+          b0 = nb0;
+
+          const nb1 = (ip1 >> 19) & 1;
+          if (nb1 && !b1) {
+            const bit = ((l1 >> 22) ^ (l1 >> 17)) & 1;
+            l1 = ((l1 << 1) | bit) & 0x7FFFFF;
+            const nv = (((l1>>20)&1)<<7)|(((l1>>18)&1)<<6)|(((l1>>14)&1)<<5)|(((l1>>11)&1)<<4)|(((l1>>9)&1)<<3)|(((l1>>5)&1)<<2)|(((l1>>2)&1)<<1)|(l1&1);
+            n1 = (nv / 127.5) - 1.0;
+          }
+          b1 = nb1;
+
+          const nb2 = (ip2 >> 19) & 1;
+          if (nb2 && !b2) {
+            const bit = ((l2 >> 22) ^ (l2 >> 17)) & 1;
+            l2 = ((l2 << 1) | bit) & 0x7FFFFF;
+            const nv = (((l2>>20)&1)<<7)|(((l2>>18)&1)<<6)|(((l2>>14)&1)<<5)|(((l2>>11)&1)<<4)|(((l2>>9)&1)<<3)|(((l2>>5)&1)<<2)|(((l2>>2)&1)<<1)|(l2&1);
+            n2 = (nv / 127.5) - 1.0;
+          }
+          b2 = nb2;
+
+          if (es0 === 1) { e0 += att0; if (e0 >= 1.0) { e0 = 1.0; es0 = 2; } }
+          else if (es0 === 2) { e0 = sus0 + (e0 - sus0) * dec0; }
+          else { e0 *= rel0; }
+
+          if (es1 === 1) { e1 += att1; if (e1 >= 1.0) { e1 = 1.0; es1 = 2; } }
+          else if (es1 === 2) { e1 = sus1 + (e1 - sus1) * dec1; }
+          else { e1 *= rel1; }
+
+          if (es2 === 1) { e2 += att2; if (e2 >= 1.0) { e2 = 1.0; es2 = 2; } }
+          else if (es2 === 2) { e2 = sus2 + (e2 - sus2) * dec2; }
+          else { e2 *= rel2; }
+
+          const s0 = en0 ? this.evalVoice(c0, p0 * inv24, dt0, ip0, ip2, pw0, n0) * e0 : 0.0;
+          const s1 = en1 ? this.evalVoice(c1, p1 * inv24, dt1, ip1, ip0, pw1, n1) * e1 : 0.0;
+          const s2 = en2 ? this.evalVoice(c2, p2 * inv24, dt2, ip2, ip1, pw2, n2) * e2 : 0.0;
+
+          let fIn = 0.0, dry = 0.0;
+          if (filt0) fIn += s0; else dry += s0;
+          if (filt1) fIn += s1; else dry += s1;
+          if (filt2) fIn += s2; else if (!v3Off) dry += s2;
+
+          if (is6581) fIn = Math.tanh(fIn * 0.58 + 0.025) * 1.45;
+
+          let hp = fIn - lp - svfQ * bp;
+          bp += svfF * hp;
+          lp += svfF * bp;
+          if (bp > 2.8) bp = 2.8; else if (bp < -2.8) bp = -2.8;
+
+          hp = fIn - lp - svfQ * bp;
+          bp += svfF * hp;
+          lp += svfF * bp;
+
+          let fOut = 0.0;
+          if (modeLP) fOut += lp;
+          if (modeBP) fOut += bp;
+          if (modeHP) fOut += hp;
+
+          const rawMix = (dry + fOut) * masterVol * 0.25;
+
+          // C64 motherboard output capacitor warm 12.5 kHz analog roll-off
+          outLp += outAlpha * (rawMix - outLp);
+
+          // 2-tap (23ms & 39ms) 3.5kHz low-pass damped CRT studio room air
+          let voiced = outLp;
+          if (roomOn) {
+            const t2 = echoBuf[echoPos];
+            let t1Idx = echoPos + tap1Off;
+            if (t1Idx >= echoLen) t1Idx -= echoLen;
+            const t1 = echoBuf[t1Idx];
+            echoLp += 0.30 * ((outLp + t2 * 0.22) - echoLp);
+            echoBuf[echoPos] = echoLp;
+            echoPos++;
+            if (echoPos >= echoLen) echoPos = 0;
+            voiced = outLp + (t1 * 0.065 + t2 * 0.055);
+          }
+
+          const mix = is6581 ? Math.tanh(voiced * 1.12) * 0.92 : Math.tanh(voiced * 0.98);
+
+          const y = mix - dcX + 0.997 * dcY;
+          dcX = mix;
+          dcY = y;
+
+          outArr[offset + i] = y;
+
+          if (recordScopes && (i & 3) === 0) {
+            const sp = this.scopePtr;
+            this.scopeV[0][sp] = s0;
+            this.scopeV[1][sp] = s1;
+            this.scopeV[2][sp] = s2;
+            this.scopeM[sp] = y * 1.3;
+            this.scopePtr = (sp + 1) & 255;
+          }
+        }
+
+        this.phase[0] = p0; this.phase[1] = p1; this.phase[2] = p2;
+        this.lfsr[0] = l0; this.lfsr[1] = l1; this.lfsr[2] = l2;
+        this.noiseOut[0] = n0; this.noiseOut[1] = n1; this.noiseOut[2] = n2;
+        this.prevBit19[0] = b0; this.prevBit19[1] = b1; this.prevBit19[2] = b2;
+        this.envLevel[0] = e0; this.envLevel[1] = e1; this.envLevel[2] = e2;
+        this.envState[0] = es0; this.envState[1] = es1; this.envState[2] = es2;
+        this.lp = lp; this.bp = bp; this.outLp = outLp; this.dcX = dcX; this.dcY = dcY;
+        this.echoPos = echoPos; this.echoLp = echoLp;
+      }
+
+      evalVoice(ctrl, phn, dt, ipSelf, ipMod, pw, nOut) {
+        const wf = ctrl & 0xF0;
+        if (!wf) return 0.0;
+        let s = 0.0, acc = 1.0, active = false;
+        if (wf & 0x10) {
+          let tri;
+          if (ctrl & 0x04) {
+            const msb = ((ipSelf ^ ipMod) >> 23) & 1;
+            tri = (2.0 * ((phn * 2.0) % 1.0) - 1.0) * (msb ? 1.0 : -1.0);
+          } else {
+            const ramp = phn < 0.5 ? (phn * 2.0) : (2.0 - phn * 2.0);
+            tri = ramp * 2.0 - 1.0;
+          }
+          s = tri; acc = (tri + 1.0) * 0.5; active = true;
+        }
+        if (wf & 0x20) {
+          let saw = 2.0 * phn - 1.0;
+          if (dt > 1e-9) {
+            if (phn < dt) { const x = phn / dt; saw -= (x + x - x * x - 1.0); }
+            else if (phn > 1.0 - dt) { const x = (phn - 1.0) / dt; saw -= (x * x + x + x + 1.0); }
+          }
+          if (active) {
+            acc *= Math.max(0.0, Math.min(1.0, (saw + 1.0) * 0.5));
+            s = acc * 2.0 - 1.0;
+          } else {
+            s = saw;
+            acc = Math.max(0.0, Math.min(1.0, (saw + 1.0) * 0.5));
+            active = true;
+          }
+        }
+        if (wf & 0x40) {
+          let pul = phn >= pw ? 1.0 : -1.0;
+          if (dt > 1e-9) {
+            if (phn < dt) { const x = phn / dt; pul -= (x + x - x * x - 1.0); }
+            else if (phn > 1.0 - dt) { const x = (phn - 1.0) / dt; pul -= (x * x + x + x + 1.0); }
+            let tpw = phn - pw;
+            if (tpw < 0.0) tpw += 1.0;
+            if (tpw < dt) { const x = tpw / dt; pul += (x + x - x * x - 1.0); }
+            else if (tpw > 1.0 - dt) { const x = (tpw - 1.0) / dt; pul += (x * x + x + x + 1.0); }
+          }
+          if (active) {
+            const gateLvl = Math.max(0.0, Math.min(1.0, (pul + 1.0) * 0.5));
+            s = (acc * gateLvl) * 2.0 - 1.0;
+          } else {
+            s = pul;
+            active = true;
+          }
+        }
+        if (wf & 0x80) {
+          s = active ? (s * nOut) : nOut;
+        }
+        return s;
+      }
+    }
+
+    // =========================================================================
+    // Application State & 6502 Bytecode Stream Sequencer
+    // =========================================================================
+    const STUDIO_CATS = ["All", "Overworld", "Towns", "Dungeons", "Battles", "Ocarina", "Cutscenes", "Fanfares"];
+    let tracks = [];
+    let driverPrefix = null;
+    let currentTrackIdx = 0; // Start at 01. Title Theme for the complete 82-track OST!
+    let activeStudioCat = "All";
+    let autoNext = true;
+    let pendingAutoNext = false;
+    let isPlaying = false;
+    let currentTab = "deck";
+    let clockMode = "PAL";
+
+    let audioCtx = null;
+    let scriptNode = null;
+    let masterGainNode = null;
+    let masterVol = 0.85;
+    let masterMuted = false;
+    let lastUnmutedVol = 0.85;
+    let sidChip = null;
+
+    // Stream player state
+    let streamBytes = null;
+    let streamPC = 0;
+    let streamWait = 0;
+    let loopByteOffset = 0;
+    let currentFrame = 0;
+    let totalFrames = 1;
+    let samplesUntilNextTick = 0.0;
+
+    // Tracker scrolling history (last 11 rows)
+    let trackerLog = [];
+
+    // Interactive Ocarina live state
+    let ocarinaActiveMidi = 0;
+    let ocarinaFrameAge = 0;
+    let ocarinaPatch = "pwm";
+    let ocarinaBtnBuffer = [];
+    let ocarinaAutoQueue = []; // [{midi, framesLeft}]
+    let ocarinaChimeQueue = [];
+
+    function b64ToUint8(b64) {
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    }
+
+    async function unpackBundle() {
+      const gzBytes = b64ToUint8(PACKED_GZIP_B64);
+      const ds = new DecompressionStream("gzip");
+      const blob = new Blob([gzBytes]);
+      const decompressedStream = blob.stream().pipeThrough(ds);
+      const buf = await new Response(decompressedStream).arrayBuffer();
+      const view = new DataView(buf);
+      const u8 = new Uint8Array(buf);
+
+      const metaLen = view.getUint32(0, true);
+      const metaJson = new TextDecoder().decode(u8.subarray(4, 4 + metaLen));
+      const metaList = JSON.parse(metaJson);
+
+      const drvPos = 4 + metaLen;
+      const drvLen = view.getUint16(drvPos, true);
+      driverPrefix = u8.slice(drvPos + 2, drvPos + 2 + drvLen);
+
+      const streamsBase = drvPos + 2 + drvLen;
+      tracks = metaList.map(m => ({
+        ...m,
+        stream: u8.slice(streamsBase + m.stream_offset, streamsBase + m.stream_offset + m.stream_length)
+      }));
+
+      buildStudioCatBar();
+      buildTrackListUI();
+      buildHexDumpUI();
+      buildOcarinaSongsUI();
+      loadTrack(0, false); // Load 01. Title Theme ready to play!
+    }
+
+    function computeMasterGain() {
+      return masterMuted ? 0.0 : Math.pow(masterVol, 1.45) * 1.12;
+    }
+
+    function onMasterVolInput(val) {
+      const pct = Math.max(0, Math.min(100, Number(val)));
+      masterVol = pct / 100;
+      if (pct > 0) {
+        masterMuted = false;
+        lastUnmutedVol = masterVol;
+      } else {
+        masterMuted = true;
+      }
+      refreshMasterVolUI();
+    }
+
+    function toggleMasterMute() {
+      if (masterMuted || masterVol === 0) {
+        masterMuted = false;
+        if (masterVol === 0) masterVol = lastUnmutedVol > 0 ? lastUnmutedVol : 0.85;
+      } else {
+        lastUnmutedVol = masterVol;
+        masterMuted = true;
+      }
+      const slider = document.getElementById("masterVolSlider");
+      if (slider) slider.value = masterMuted ? 0 : Math.round(masterVol * 100);
+      refreshMasterVolUI();
+    }
+
+    function refreshMasterVolUI() {
+      if (masterGainNode && audioCtx) {
+        masterGainNode.gain.setTargetAtTime(computeMasterGain(), audioCtx.currentTime, 0.012);
+      }
+      const muted = masterMuted || masterVol === 0;
+      const pctStr = muted ? "MUTE" : `${Math.round(masterVol * 100)}%`;
+      const lbl = document.getElementById("masterVolLabel");
+      if (lbl) lbl.textContent = pctStr;
+      const onSvg = document.getElementById("studioVolOn");
+      const offSvg = document.getElementById("studioVolOff");
+      if (onSvg) onSvg.classList.toggle("hidden", muted);
+      if (offSvg) offSvg.classList.toggle("hidden", !muted);
+      const slider = document.getElementById("masterVolSlider");
+      if (slider) slider.title = `Master Output Volume (${pctStr})`;
+    }
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        sidChip = new JS_SIDChip(audioCtx.sampleRate, tracks[currentTrackIdx]?.model || "6581", PAL_CLOCK);
+        scriptNode = audioCtx.createScriptProcessor(2048, 0, 1);
+        scriptNode.onaudioprocess = onAudioProcess;
+        masterGainNode = audioCtx.createGain();
+        masterGainNode.gain.value = computeMasterGain();
+        scriptNode.connect(masterGainNode);
+        masterGainNode.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function getFPS() {
+      return clockMode === "PAL" ? PAL_FPS : NTSC_FPS;
+    }
+
+    function stepStreamFrame(targetChip, seeking = false) {
+      if (!streamBytes) return;
+      if (streamWait > 0) {
+        streamWait--;
+      } else {
+        let guard = 0;
+        while (streamPC < streamBytes.length && guard++ < 200) {
+          const cmd = streamBytes[streamPC++];
+          if (cmd === 0xFF) {
+            if (targetChip === sidChip && !seeking && autoNext) {
+              pendingAutoNext = true;
+              streamPC = loopByteOffset;
+              break;
+            }
+            streamPC = loopByteOffset;
+            currentFrame = tracks[currentTrackIdx].loop_frame;
+            continue;
+          }
+          if (cmd >= 0x80) {
+            streamWait = cmd - 0x81;
+            break;
+          }
+          if (cmd >= 0x20) {
+            const r = cmd - 0x20;
+            const v0 = streamBytes[streamPC++];
+            const v1 = streamBytes[streamPC++];
+            targetChip.writeReg(r, v0);
+            targetChip.writeReg(r + 1, v1);
+          } else {
+            const v = streamBytes[streamPC++];
+            targetChip.writeReg(cmd, v);
+          }
+        }
+      }
+
+      // Record tracker row every 3 PAL frames
+      if (targetChip === sidChip && !seeking && (currentFrame % 3 === 0)) {
+        pushTrackerRow(currentFrame, sidChip.regs);
+      }
+
+      currentFrame++;
+      if (currentFrame >= totalFrames) {
+        if (targetChip === sidChip && !seeking && autoNext) {
+          pendingAutoNext = true;
+        } else {
+          currentFrame = tracks[currentTrackIdx].loop_frame;
+        }
+      }
+    }
+
+    function stepOcarinaFrame() {
+      if (!sidChip) return;
+      // Ensure master volume & warm filter are active
+      sidChip.writeReg(21, 0x04);
+      sidChip.writeReg(22, 0x98);
+      sidChip.writeReg(23, 0x52);
+      sidChip.writeReg(24, 0x1F);
+
+      // Handle victory confirmation chime queue
+      if (ocarinaChimeQueue.length > 0) {
+        const cur = ocarinaChimeQueue[0];
+        const f = midiToSidFreq(cur.midi, sidChip.clock);
+        sidChip.writeReg(0, f & 0xFF); sidChip.writeReg(1, f >> 8);
+        sidChip.writeReg(2, 0x00); sidChip.writeReg(3, 0x08);
+        sidChip.writeReg(5, 0x05); sidChip.writeReg(6, 0xA6);
+        sidChip.writeReg(4, 0x51);
+        cur.frames--;
+        if (cur.frames <= 0) ocarinaChimeQueue.shift();
+        if (ocarinaChimeQueue.length === 0) sidChip.writeReg(4, 0x50);
+        return;
+      }
+
+      // Handle auto-perform song queue
+      let activeNote = ocarinaActiveMidi;
+      if (ocarinaAutoQueue.length > 0) {
+        const item = ocarinaAutoQueue[0];
+        activeNote = item.midi;
+        if (item.age === 0 && activeNote > 0) {
+          highlightOcarinaPadByMidi(activeNote);
+        }
+        item.age++;
+        item.frames--;
+        ocarinaFrameAge = item.age;
+        if (item.frames <= 0) {
+          ocarinaAutoQueue.shift();
+          sidChip.writeReg(4, 0x40); // 1-frame hard restart between notes
+          sidChip.writeReg(11, 0x40);
+          if (ocarinaAutoQueue.length === 0) highlightOcarinaPadByMidi(0);
+          return;
+        }
+      }
+
+      if (activeNote > 0) {
+        const vib = ocarinaFrameAge > 8 ? Math.sin(ocarinaFrameAge * 0.65) * 0.20 * Math.min(1, (ocarinaFrameAge - 8) / 10) : 0;
+        const f1 = midiToSidFreq(activeNote + vib, sidChip.clock);
+        sidChip.writeReg(0, f1 & 0xFF); sidChip.writeReg(1, f1 >> 8);
+
+        const pw = (0x0480 + Math.floor(0x0600 * (0.5 + 0.5 * Math.sin(ocarinaFrameAge * 0.08)))) & 0x0FFF;
+        sidChip.writeReg(2, pw & 0xFF); sidChip.writeReg(3, pw >> 8);
+
+        if (ocarinaPatch === "pwm") {
+          sidChip.writeReg(5, 0x18); sidChip.writeReg(6, 0xD7);
+          sidChip.writeReg(4, ocarinaFrameAge === 1 ? 0x51 : 0x41);
+        } else if (ocarinaPatch === "crystal") {
+          sidChip.writeReg(5, 0x09); sidChip.writeReg(6, 0xB8);
+          sidChip.writeReg(4, 0x51);
+        } else if (ocarinaPatch === "ring") {
+          // Pure 2:1 octave carrier on Voice 3 produces consonant harmonic ring-mod chimes!
+          const f3 = midiToSidFreq(activeNote - 12, sidChip.clock);
+          sidChip.writeReg(14, f3 & 0xFF); sidChip.writeReg(15, f3 >> 8);
+          sidChip.writeReg(19, 0x18); sidChip.writeReg(20, 0xA6);
+          sidChip.writeReg(18, 0x11);
+          sidChip.writeReg(5, 0x18); sidChip.writeReg(6, 0xC8);
+          sidChip.writeReg(4, 0x15);
+        } else {
+          sidChip.writeReg(5, 0x08); sidChip.writeReg(6, 0xD6);
+          sidChip.writeReg(4, ocarinaFrameAge <= 1 ? 0x21 : 0x41);
+        }
+
+        // Subtle filtered fifth/octave accompaniment shimmer on Voice 2
+        const arpOffsets = [0, 7, 12];
+        const f2 = midiToSidFreq(activeNote - 12 + arpOffsets[(ocarinaFrameAge >> 1) % 3], sidChip.clock);
+        sidChip.writeReg(7, f2 & 0xFF); sidChip.writeReg(8, f2 >> 8);
+        sidChip.writeReg(9, 0x00); sidChip.writeReg(10, 0x06);
+        sidChip.writeReg(12, 0x18); sidChip.writeReg(13, 0x56);
+        sidChip.writeReg(11, 0x41);
+
+        ocarinaFrameAge++;
+        if (ocarinaFrameAge % 3 === 0) pushTrackerRow(ocarinaFrameAge, sidChip.regs);
+      } else {
+        sidChip.writeReg(4, sidChip.regs[4] & 0xFE);
+        sidChip.writeReg(11, sidChip.regs[11] & 0xFE);
+        sidChip.writeReg(18, sidChip.regs[18] & 0xFE);
+      }
+    }
+
+    function onAudioProcess(e) {
+      const out = e.outputBuffer.getChannelData(0);
+      const sr = audioCtx.sampleRate;
+      const samplesPerFrame = sr / getFPS();
+      let written = 0;
+      const total = out.length;
+
+      const ocarinaLive = (currentTab === "ocarina" && (ocarinaActiveMidi > 0 || ocarinaAutoQueue.length > 0 || ocarinaChimeQueue.length > 0));
+
+      if (!isPlaying && !ocarinaLive) {
+        // Still allow smooth release tail decay
+        sidChip.renderChunk(out, 0, total, true);
+        return;
+      }
+
+      while (written < total) {
+        if (samplesUntilNextTick <= 0.0) {
+          if (ocarinaLive && !isPlaying) {
+            stepOcarinaFrame();
+          } else if (isPlaying) {
+            stepStreamFrame(sidChip);
+          }
+          samplesUntilNextTick += samplesPerFrame;
+        }
+        const chunk = Math.min(total - written, Math.max(1, Math.ceil(samplesUntilNextTick)));
+        sidChip.renderChunk(out, written, chunk, true);
+        written += chunk;
+        samplesUntilNextTick -= chunk;
+      }
+    }
+
+    // =========================================================================
+    // Helpers & UI Controls
+    // =========================================================================
+    function midiToSidFreq(midi, clock = PAL_CLOCK) {
+      if (midi <= 0) return 0;
+      const hz = 440.0 * Math.pow(2.0, (midi - 69.0) / 12.0);
+      return Math.max(0, Math.min(65535, Math.round(hz * 16777216.0 / clock)));
+    }
+
+    function sidFreqToNoteStr(freqReg, clock = PAL_CLOCK) {
+      if (freqReg < 30) return "---";
+      const hz = (freqReg * clock) / 16777216.0;
+      const midi = Math.round(69.0 + 12.0 * Math.log2(hz / 440.0));
+      if (midi < 12 || midi > 119) return "---";
+      return NOTE_NAMES[midi % 12] + (Math.floor(midi / 12) - 1);
+    }
+
+    function decodeWfBadge(ctrl) {
+      if (!(ctrl & 0xF0)) return "OFF";
+      if (ctrl & 0x80) return "NOI";
+      if ((ctrl & 0x04) && (ctrl & 0x10)) return "RNG";
+      if (ctrl & 0x02) return "SYN";
+      if ((ctrl & 0x50) === 0x50) return "T+P";
+      if ((ctrl & 0x60) === 0x60) return "P+S";
+      if (ctrl & 0x40) return "PUL";
+      if (ctrl & 0x20) return "SAW";
+      if (ctrl & 0x10) return "TRI";
+      return "SID";
+    }
+
+    function pushTrackerRow(frm, regs) {
+      const clk = sidChip ? sidChip.clock : PAL_CLOCK;
+      const n0 = (regs[4] & 1) ? sidFreqToNoteStr(regs[0] | (regs[1] << 8), clk) : "---";
+      const n1 = (regs[11] & 1) ? sidFreqToNoteStr(regs[7] | (regs[8] << 8), clk) : "---";
+      const isDrm = (regs[18] & 0x80) !== 0;
+      const n2 = isDrm ? "DRM" : ((regs[18] & 1) ? sidFreqToNoteStr(regs[14] | (regs[15] << 8), clk) : "---");
+
+      trackerLog.push({
+        frm: (frm & 0xFFFF).toString(16).toUpperCase().padStart(4, "0"),
+        c1: `${n0} ${regs[4].toString(16).toUpperCase().padStart(2, "0")}`,
+        c2: `${n1} ${decodeWfBadge(regs[11])}`,
+        c3: `${n2} ${isDrm ? "LFSR" : "$" + regs[18].toString(16).toUpperCase().padStart(2, "0")}`
+      });
+      if (trackerLog.length > 11) trackerLog.shift();
+    }
+
+    function loadTrack(idx, autoPlay = true) {
+      pendingAutoNext = false;
+      currentTrackIdx = idx;
+      const trk = tracks[idx];
+      streamBytes = trk.stream;
+      loopByteOffset = trk.loop_byte_offset;
+      streamPC = 0;
+      streamWait = 0;
+      currentFrame = 0;
+      totalFrames = trk.total_frames;
+      samplesUntilNextTick = 0;
+      trackerLog = [];
+
+      if (sidChip) {
+        sidChip.reset();
+      }
+      setChipModel(trk.model, false);
+
+      document.getElementById("nowPlayingTitle").textContent = `${trk.num}. ${trk.title}`;
+      document.getElementById("nowPlayingSub").textContent = `${trk.subtitle} • ${trk.bpm} BPM (${trk.time_sig})`;
+      document.getElementById("trackDescText").textContent = trk.description;
+      document.getElementById("ramRangeBadge").textContent = `${trk.c64_ram} (${trk.sid_bytes} B)`;
+
+      const badgesEl = document.getElementById("trackTechBadges");
+      badgesEl.innerHTML = trk.techniques.map(t =>
+        `<span class="px-2 py-0.5 rounded text-xs font-mono bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">${t}</span>`
+      ).join("");
+
+      highlightActiveTrackCard();
+      const activeEl = document.getElementById("trkCard_" + idx);
+      if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
+      updateTimelineUI();
+
+      if (autoPlay) {
+        ensureAudio();
+        isPlaying = true;
+        updatePlayBtnUI();
+      }
+    }
+
+    function togglePlay() {
+      ensureAudio();
+      isPlaying = !isPlaying;
+      if (!isPlaying && sidChip) {
+        // Release gates cleanly on pause
+        sidChip.writeReg(4, sidChip.regs[4] & 0xFE);
+        sidChip.writeReg(11, sidChip.regs[11] & 0xFE);
+        sidChip.writeReg(18, sidChip.regs[18] & 0xFE);
+      }
+      updatePlayBtnUI();
+    }
+
+    function prevTrack() {
+      const next = (currentTrackIdx - 1 + tracks.length) % tracks.length;
+      loadTrack(next, isPlaying);
+    }
+
+    function nextTrack() {
+      const next = (currentTrackIdx + 1) % tracks.length;
+      loadTrack(next, isPlaying);
+    }
+
+    function toggleAutoNext() {
+      autoNext = !autoNext;
+      pendingAutoNext = false;
+      const btn = document.getElementById("autoNextBtn");
+      btn.textContent = autoNext ? "AUTO-NEXT" : "LOOP 1";
+      btn.className = autoNext
+        ? "px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-mono font-semibold hover:opacity-90 transition"
+        : "px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-mono font-semibold hover:opacity-80 transition";
+      showToast(autoNext ? "Continuous 82-Track OST Auto-Advance enabled" : "Single-Track Hardware Loop enabled ($FF loop opcode)");
+    }
+
+    function onSeekInput(val) {
+      if (!streamBytes) return;
+      const targetFrame = Math.floor((Number(val) / 1000) * (totalFrames - 1));
+      ensureAudio();
+      sidChip.reset();
+      pendingAutoNext = false;
+      streamPC = 0;
+      streamWait = 0;
+      currentFrame = 0;
+      for (let f = 0; f < targetFrame; f++) {
+        stepStreamFrame(sidChip, true);
+      }
+      updateTimelineUI();
+    }
+
+    function setChipModel(model, toast = true) {
+      if (sidChip) sidChip.model = model;
+      const b6581 = document.getElementById("chip6581Btn");
+      const b8580 = document.getElementById("chip8580Btn");
+      const activeCls = "px-2.5 py-1.5 font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition";
+      const idleCls   = "px-2.5 py-1.5 font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] transition";
+      b6581.className = model === "6581" ? activeCls : idleCls;
+      b8580.className = model === "8580" ? activeCls : idleCls;
+      if (toast) showToast(`Switched PolyBLEP filter & analog output stage to MOS ${model}`);
+    }
+
+    function setClockMode(mode) {
+      clockMode = mode;
+      if (sidChip) sidChip.clock = (mode === "PAL") ? PAL_CLOCK : NTSC_CLOCK;
+      const bPal = document.getElementById("clkPalBtn");
+      const bNtsc = document.getElementById("clkNtscBtn");
+      const activeCls = "px-2.5 py-1.5 font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition";
+      const idleCls   = "px-2.5 py-1.5 font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] transition";
+      bPal.className = mode === "PAL" ? activeCls : idleCls;
+      bNtsc.className = mode === "NTSC" ? activeCls : idleCls;
+      document.getElementById("trackerSpeedBadge").textContent = mode === "PAL" ? "IRQ 50.12 Hz" : "IRQ 60.10 Hz";
+      showToast(`Clock set to ${mode} (${mode === "PAL" ? "985.2 kHz / 50Hz" : "1.023 MHz / 60Hz"})`);
+    }
+
+    function toggleRoomAir() {
+      ensureAudio();
+      sidChip.enableRoomAir = !sidChip.enableRoomAir;
+      const btn = document.getElementById("roomAirBtn");
+      btn.className = sidChip.enableRoomAir
+        ? "px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-mono font-semibold hover:opacity-90 transition"
+        : "px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-mono font-semibold hover:opacity-80 transition";
+      showToast(sidChip.enableRoomAir ? "CRT Studio Room Air enabled (23ms + 39ms 3.5kHz damped reflections)" : "CRT Studio Room Air bypassed (Direct C64 RCA output)");
+    }
+
+    function toggleMute(v) {
+      ensureAudio();
+      sidChip.muteMask[v] = !sidChip.muteMask[v];
+      if (sidChip.soloVoice === v && sidChip.muteMask[v]) sidChip.soloVoice = -1;
+      refreshMuteSoloUI();
+    }
+
+    function toggleSolo(v) {
+      ensureAudio();
+      sidChip.soloVoice = (sidChip.soloVoice === v) ? -1 : v;
+      refreshMuteSoloUI();
+    }
+
+    function refreshMuteSoloUI() {
+      for (let v = 0; v < 3; v++) {
+        const mBtn = document.getElementById("muteV" + v);
+        const sBtn = document.getElementById("soloV" + v);
+        const muted = sidChip && sidChip.muteMask[v];
+        const soloed = sidChip && sidChip.soloVoice === v;
+        mBtn.className = muted
+          ? "px-2 py-1 rounded text-xs font-mono font-bold bg-[var(--primary)] text-[var(--primary-foreground)]"
+          : "px-2 py-1 rounded text-xs font-mono font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]";
+        sBtn.className = soloed
+          ? "px-2 py-1 rounded text-xs font-mono font-bold bg-[var(--primary)] text-[var(--primary-foreground)]"
+          : "px-2 py-1 rounded text-xs font-mono font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]";
+      }
+    }
+
+    function toggleFilterManual() {
+      ensureAudio();
+      sidChip.manualFilter = !sidChip.manualFilter;
+      const btn = document.getElementById("filterAutoBtn");
+      btn.textContent = sidChip.manualFilter ? "MANUAL" : "AUTO";
+      btn.className = sidChip.manualFilter
+        ? "px-2 py-1 rounded text-xs font-mono font-semibold bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--primary)]"
+        : "px-2 py-1 rounded text-xs font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]";
+    }
+
+    function onManualFilterChange() {
+      ensureAudio();
+      if (!sidChip.manualFilter) toggleFilterManual();
+      sidChip.manualCutoff = Number(document.getElementById("cutoffSlider").value);
+      sidChip.manualRes = Number(document.getElementById("resSlider").value);
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById("deckView").classList.toggle("hidden", tab !== "deck");
+      document.getElementById("ocarinaView").classList.toggle("hidden", tab !== "ocarina");
+      const activeCls = "px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition";
+      const idleCls   = "px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition";
+      document.getElementById("tabDeckBtn").className = tab === "deck" ? activeCls : idleCls;
+      document.getElementById("tabOcarinaBtn").className = tab === "ocarina" ? activeCls : idleCls;
+
+      if (tab === "ocarina" && isPlaying) {
+        togglePlay(); // Pause background deck so Ocarina has dedicated 3-voice SID chip
+      }
+    }
+
+    function updatePlayBtnUI() {
+      document.getElementById("playIcon").innerHTML = isPlaying ? "&#10074;&#10074;" : "&#9654;";
+      document.getElementById("playLabel").textContent = isPlaying ? "PAUSE" : "PLAY SID";
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("statusToast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 4000);
+    }
+
+    // =========================================================================
+    // Build Dynamic DOM Lists
+    // =========================================================================
+    function setStudioCat(cat) {
+      activeStudioCat = cat;
+      buildStudioCatBar();
+      buildTrackListUI();
+    }
+
+    function buildStudioCatBar() {
+      const bar = document.getElementById("studioCatBar");
+      if (!bar) return;
+      bar.innerHTML = STUDIO_CATS.map(cat => {
+        const cnt = cat === "All" ? tracks.length : tracks.filter(t => t.category === cat).length;
+        const on = cat === activeStudioCat;
+        const cls = on
+          ? "px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition"
+          : "px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)] transition";
+        return `<button onclick="setStudioCat('${cat}')" class="${cls}">${cat} (${cnt})</button>`;
+      }).join("");
+    }
+
+    function buildTrackListUI() {
+      const box = document.getElementById("trackListContainer");
+      const qEl = document.getElementById("studioSearchInput");
+      const q = (qEl ? qEl.value : "").trim().toLowerCase();
+      let shown = 0;
+      const html = tracks.map((t, i) => {
+        if (activeStudioCat !== "All" && t.category !== activeStudioCat) return "";
+        if (q && !(
+          t.title.toLowerCase().includes(q) ||
+          t.num.includes(q) ||
+          t.model.toLowerCase().includes(q) ||
+          (t.category || "").toLowerCase().includes(q) ||
+          (t.subtitle || "").toLowerCase().includes(q)
+        )) return "";
+        shown++;
+        const isCur = i === currentTrackIdx;
+        const cls = isCur
+          ? "cursor-pointer rounded-lg border-2 border-[var(--primary)] bg-[var(--secondary)] p-2.5 transition flex items-center justify-between gap-2"
+          : "cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 transition flex items-center justify-between gap-2 hover:border-[var(--primary)]";
+        return `
+          <div id="trkCard_${i}" onclick="loadTrack(${i}, true)" class="${cls}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-xs font-mono font-bold px-2 py-1 rounded bg-[var(--secondary)] text-[var(--foreground)]">${t.num}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-[var(--foreground)] truncate">${t.title}</div>
+                <div class="text-xs text-[var(--muted-foreground)] truncate">${t.subtitle}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0 font-mono text-xs">
+              <span class="hidden sm:inline px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] border border-[var(--border)]">${t.category}</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] border border-[var(--border)]">${t.model}</span>
+              <span class="text-[var(--muted-foreground)] w-10 text-right">${formatSec(t.duration_s)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      box.innerHTML = shown > 0
+        ? html
+        : `<div class="p-4 text-center text-xs text-[var(--muted-foreground)] border border-[var(--border)] rounded-lg">No OST tracks match your filter.</div>`;
+
+      const badge = document.getElementById("filteredCountBadge");
+      if (badge) {
+        badge.innerHTML = `${shown} / ${tracks.length} TRACKS &bull; LOAD "$1000",8,1`;
+      }
+    }
+
+    function highlightActiveTrackCard() {
+      tracks.forEach((_, i) => {
+        const el = document.getElementById("trkCard_" + i);
+        if (!el) return;
+        if (i === currentTrackIdx) {
+          el.className = "cursor-pointer rounded-lg border-2 border-[var(--primary)] bg-[var(--secondary)] p-2.5 transition flex items-center justify-between gap-2";
+        } else {
+          el.className = "cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 transition flex items-center justify-between gap-2 hover:border-[var(--primary)]";
+        }
+      });
+    }
+
+    function buildHexDumpUI() {
+      const grid = document.getElementById("hexDumpGrid");
+      let html = "";
+      for (let r = 0; r < 25; r++) {
+        html += `
+          <div class="p-1.5 rounded bg-[var(--secondary)] border border-[var(--border)] flex flex-col items-center">
+            <span class="text-xs text-[var(--muted-foreground)]">${REG_LABELS[r]}</span>
+            <span id="hexReg_${r}" class="text-xs font-bold text-[var(--foreground)]">$00</span>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function buildOcarinaSongsUI() {
+      const grid = document.getElementById("ocarinaSongsGrid");
+      grid.innerHTML = OCARINA_SONGS.map((s, idx) => {
+        const seq = s.btns.map(b =>
+          `<span class="inline-block px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono text-xs font-bold">${BTN_LABELS[b]}</span>`
+        ).join(" ");
+        return `
+          <button onclick="autoPlayOcarinaSong(${idx})" class="text-left p-2.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--primary)] transition space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[var(--foreground)]">${s.name}</span>
+              <span class="text-xs font-mono text-[var(--primary)]">&#9654; Play</span>
+            </div>
+            <div class="flex flex-wrap gap-1">${seq}</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // Interactive N64-to-C64 SID Ocarina Logic
+    // =========================================================================
+    function setOcarinaPatch(val) {
+      ocarinaPatch = val;
+    }
+
+    function pressOcarinaBtn(btnIdx, ev) {
+      if (ev && ev.cancelable) ev.preventDefault();
+      ensureAudio();
+      if (isPlaying) togglePlay();
+      ocarinaAutoQueue = [];
+      let bend = 0;
+      if (ev && ev.shiftKey) bend = 1;
+      else if (ev && ev.ctrlKey) bend = -1;
+
+      ocarinaActiveMidi = BTN_MIDI[btnIdx] + bend;
+      ocarinaFrameAge = 1;
+      highlightOcarinaPad(btnIdx);
+
+      ocarinaBtnBuffer.push(btnIdx);
+      if (ocarinaBtnBuffer.length > 8) ocarinaBtnBuffer.shift();
+      renderOcarinaBuffer();
+      checkOcarinaSongMatch();
+    }
+
+    function releaseOcarinaBtn() {
+      ocarinaActiveMidi = 0;
+      highlightOcarinaPad(-1);
+    }
+
+    function highlightOcarinaPad(activeBtn) {
+      document.querySelectorAll(".ocarina-pad").forEach(btn => {
+        const b = Number(btn.getAttribute("data-obtn"));
+        btn.style.transform = (b === activeBtn) ? "scale(0.95)" : "";
+        btn.style.outline = (b === activeBtn) ? "2px solid var(--primary)" : "none";
+      });
+    }
+
+    function highlightOcarinaPadByMidi(midi) {
+      const idx = BTN_MIDI.indexOf(midi);
+      highlightOcarinaPad(idx);
+    }
+
+    function clearOcarinaBuffer() {
+      ocarinaBtnBuffer = [];
+      document.getElementById("ocarinaMatchBanner").classList.add("hidden");
+      renderOcarinaBuffer();
+    }
+
+    function renderOcarinaBuffer() {
+      const row = document.getElementById("ocarinaHistoryRow");
+      if (ocarinaBtnBuffer.length === 0) {
+        row.innerHTML = `<span class="text-[var(--muted-foreground)]">Play a sacred melody...</span>`;
+        return;
+      }
+      row.innerHTML = ocarinaBtnBuffer.map(b =>
+        `<span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--primary)] font-bold">${BTN_LABELS[b]}</span>`
+      ).join("");
+    }
+
+    function checkOcarinaSongMatch() {
+      for (let i = 0; i < OCARINA_SONGS.length; i++) {
+        const target = OCARINA_SONGS[i].btns;
+        if (ocarinaBtnBuffer.length >= target.length) {
+          const tail = ocarinaBtnBuffer.slice(ocarinaBtnBuffer.length - target.length);
+          if (tail.every((v, k) => v === target[k])) {
+            const banner = document.getElementById("ocarinaMatchBanner");
+            banner.textContent = `SONG RECOGNIZED: ${OCARINA_SONGS[i].name}!`;
+            banner.classList.remove("hidden");
+            // Queue iconic Zelda confirmation arpeggio chime on the SID chip!
+            ocarinaChimeQueue = [
+              { midi: 69, frames: 4 }, { midi: 73, frames: 4 }, { midi: 76, frames: 4 },
+              { midi: 81, frames: 5 }, { midi: 85, frames: 5 }, { midi: 88, frames: 14 }
+            ];
+            ocarinaBtnBuffer = [];
+            return;
+          }
+        }
+      }
+    }
+
+    function autoPlayOcarinaSong(songIdx) {
+      ensureAudio();
+      if (isPlaying) togglePlay();
+      const s = OCARINA_SONGS[songIdx];
+      ocarinaAutoQueue = s.notes.map(([midi, frames]) => ({ midi, frames, age: 0 }));
+      const banner = document.getElementById("ocarinaMatchBanner");
+      banner.textContent = `PERFORMING: ${s.name} (N64 PAL 50Hz Frame Timings)`;
+      banner.classList.remove("hidden");
+      ocarinaBtnBuffer = [...s.btns];
+      renderOcarinaBuffer();
+    }
+
+    // Keyboard shortcuts for Ocarina view + global Space play/pause in Deck view
+    window.addEventListener("keydown", (e) => {
+      if (e.repeat) return;
+      if (currentTab === "deck") {
+        if (e.target.tagName !== "INPUT" && e.target.tagName !== "BUTTON") {
+          if (e.code === "Space") {
+            e.preventDefault();
+            togglePlay();
+          } else if (e.code === "KeyM") {
+            e.preventDefault();
+            toggleMasterMute();
+          }
+        }
+        return;
+      }
+      const map = {
+        "Space": 0, "KeyZ": 0,
+        "ArrowDown": 1, "KeyS": 1,
+        "ArrowRight": 2, "KeyF": 2,
+        "ArrowLeft": 3, "KeyD": 3,
+        "ArrowUp": 4, "KeyW": 4
+      };
+      if (e.code in map) {
+        pressOcarinaBtn(map[e.code], e);
+      }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      if (currentTab === "ocarina") {
+        releaseOcarinaBtn();
+      }
+    });
+
+    // =========================================================================
+    // .SID (Real 6502 PSID v2 Binary!) & .WAV Exporters
+    // =========================================================================
+    function exportCurrentPSID() {
+      const trk = tracks[currentTrackIdx];
+      if (!trk || !driverPrefix) return;
+
+      const prg = new Uint8Array(driverPrefix.length + trk.stream.length);
+      prg.set(driverPrefix, 0);
+      prg.set(trk.stream, driverPrefix.length);
+
+      const dataAddr = 0x1000 + (driverPrefix.length - 2);
+      const loopAddr = dataAddr + trk.loop_byte_offset;
+      prg[2 + 7] = dataAddr & 0xFF;
+      prg[2 + 8] = (dataAddr >> 8) & 0xFF;
+      prg[2 + 9] = loopAddr & 0xFF;
+      prg[2 + 10] = (loopAddr >> 8) & 0xFF;
+
+      const psid = new Uint8Array(0x7C + prg.length);
+      const dv = new DataView(psid.buffer);
+      // 'PSID' magic
+      psid[0] = 0x50; psid[1] = 0x53; psid[2] = 0x49; psid[3] = 0x44;
+      dv.setUint16(4, 2, false);        // version 2
+      dv.setUint16(6, 0x007C, false);   // dataOffset
+      dv.setUint16(8, 0x0000, false);   // loadAddress (in payload)
+      dv.setUint16(10, 0x1000, false);  // initAddress
+      dv.setUint16(12, 0x1003, false);  // playAddress
+      dv.setUint16(14, 1, false);       // songs
+      dv.setUint16(16, 1, false);       // startSong
+      dv.setUint32(18, 0, false);       // speed (50Hz PAL VBI)
+
+      const writeStr32 = (offset, str) => {
+        for (let i = 0; i < Math.min(31, str.length); i++) {
+          psid[offset + i] = str.charCodeAt(i) & 0x7F;
+        }
+      };
+      const activeModel = sidChip ? sidChip.model : trk.model;
+      writeStr32(0x16, trk.title.slice(0, 31));
+      writeStr32(0x36, "Koji Kondo / CBM64 SID Remix");
+      writeStr32(0x56, "2026 Hyrule Demoscene");
+      dv.setUint16(0x76, 0x0004 | (activeModel === "6581" ? 0x10 : 0x20), false);
+      dv.setUint32(0x78, 0, false);
+      psid.set(prg, 0x7C);
+
+      triggerDownload(psid, trk.sid_file, "audio/prs.sid");
+      showToast(`Exported 6502 PSIDv2 binary: ${trk.sid_file} (${psid.length} bytes)`);
+    }
+
+    function exportCurrentWAV() {
+      const trk = tracks[currentTrackIdx];
+      if (!trk) return;
+      showToast(`Rendering 44.1 kHz PolyBLEP MOS ${sidChip ? sidChip.model : trk.model} WAV...`);
+
+      setTimeout(() => {
+        const sr = 44100;
+        const model = sidChip ? sidChip.model : trk.model;
+        const offlineChip = new JS_SIDChip(sr, model, PAL_CLOCK);
+        if (sidChip) offlineChip.enableRoomAir = sidChip.enableRoomAir;
+        const spf = sr / PAL_FPS;
+        const totalSamples = Math.ceil(trk.total_frames * spf);
+        const floatBuf = new Float32Array(totalSamples + 1024);
+
+        let pc = 0, wait = 0, written = 0, acc = 0.0;
+        const sBytes = trk.stream;
+
+        for (let f = 0; f < trk.total_frames; f++) {
+          if (wait > 0) {
+            wait--;
+          } else {
+            let guard = 0;
+            while (pc < sBytes.length && guard++ < 200) {
+              const cmd = sBytes[pc++];
+              if (cmd === 0xFF) { pc = trk.loop_byte_offset; continue; }
+              if (cmd >= 0x80) { wait = cmd - 0x81; break; }
+              if (cmd >= 0x20) {
+                const r = cmd - 0x20;
+                offlineChip.writeReg(r, sBytes[pc++]);
+                offlineChip.writeReg(r + 1, sBytes[pc++]);
+              } else {
+                offlineChip.writeReg(cmd, sBytes[pc++]);
+              }
+            }
+          }
+          acc += spf;
+          const n = acc | 0;
+          acc -= n;
+          offlineChip.renderChunk(floatBuf, written, n, false);
+          written += n;
+        }
+
+        // 1.8s smooth tail fade-out
+        const fadeN = Math.min(written, Math.floor(1.8 * sr));
+        for (let i = 0; i < fadeN; i++) {
+          floatBuf[written - fadeN + i] *= (1.0 - i / fadeN);
+        }
+
+        const wavBytes = new Uint8Array(44 + written * 2);
+        const dv = new DataView(wavBytes.buffer);
+        const wStr = (off, s) => { for (let i = 0; i < s.length; i++) wavBytes[off + i] = s.charCodeAt(i); };
+        wStr(0, "RIFF");
+        dv.setUint32(4, 36 + written * 2, true);
+        wStr(8, "WAVEfmt ");
+        dv.setUint32(16, 16, true);
+        dv.setUint16(20, 1, true);
+        dv.setUint16(22, 1, true);
+        dv.setUint32(24, sr, true);
+        dv.setUint32(28, sr * 2, true);
+        dv.setUint16(32, 2, true);
+        dv.setUint16(34, 16, true);
+        wStr(36, "data");
+        dv.setUint32(40, written * 2, true);
+
+        let p = 44;
+        for (let i = 0; i < written; i++) {
+          const s = Math.max(-32767, Math.min(32767, Math.round(floatBuf[i] * 29500)));
+          dv.setInt16(p, s, true);
+          p += 2;
+        }
+
+        triggerDownload(wavBytes, trk.wav_file, "audio/wav");
+        showToast(`Exported ${trk.wav_file} (${(wavBytes.length / 1048576).toFixed(1)} MB)`);
+      }, 20);
+    }
+
+    function triggerDownload(uint8Arr, filename, mime) {
+      const blob = new Blob([uint8Arr], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+    }
+
+    // =========================================================================
+    // 60fps Canvas Oscilloscopes & Live Register / Tracker Render Loop
+    // =========================================================================
+    function formatSec(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function updateTimelineUI() {
+      const fps = getFPS();
+      document.getElementById("timeElapsed").textContent = formatSec(currentFrame / fps);
+      document.getElementById("timeTotal").textContent = formatSec(totalFrames / fps);
+      document.getElementById("frameCounter").textContent = `FRM ${String(currentFrame).padStart(4, "0")}`;
+      const slider = document.getElementById("seekSlider");
+      if (document.activeElement !== slider && totalFrames > 1) {
+        slider.value = Math.round((Math.min(currentFrame, totalFrames - 1) / (totalFrames - 1)) * 1000);
+      }
+    }
+
+    function drawScopeCanvas(canvasId, dataRing, ptr, strokeColor, bgColor, gridColor, scale = 1.0) {
+      const c = document.getElementById(canvasId);
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      const w = c.width, h = c.height;
+      ctx.fillStyle = bgColor;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.5);
+      ctx.lineTo(w, h * 0.5);
+      ctx.stroke();
+
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let i = 0; i < 256; i++) {
+        const idx = (ptr + i) & 255;
+        const x = (i / 255) * w;
+        const y = h * 0.5 - Math.max(-0.95, Math.min(0.95, dataRing[idx] * scale)) * (h * 0.42);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    function uiAnimationLoop() {
+      requestAnimationFrame(uiAnimationLoop);
+      if (pendingAutoNext && isPlaying) {
+        pendingAutoNext = false;
+        loadTrack((currentTrackIdx + 1) % tracks.length, true);
+      }
+      updateTimelineUI();
+
+      const isLight = document.documentElement.classList.contains("light");
+      const cs = getComputedStyle(document.documentElement);
+      const primaryColor = cs.getPropertyValue("--primary").trim() || (isLight ? "#2563eb" : "#38bdf8");
+      const scopeBg = isLight ? "rgba(15, 23, 42, 0.04)" : "rgba(0, 0, 0, 0.28)";
+      const gridCol = isLight ? "rgba(15, 23, 42, 0.10)" : "rgba(255, 255, 255, 0.10)";
+      const c1 = isLight ? "#0284c7" : "#38bdf8";
+      const c2 = isLight ? "#7c3aed" : "#a78bfa";
+      const c3 = isLight ? "#059669" : "#34d399";
+
+      if (sidChip) {
+        const ptr = sidChip.scopePtr;
+        drawScopeCanvas("scopeV0", sidChip.scopeV[0], ptr, c1, scopeBg, gridCol);
+        drawScopeCanvas("scopeV1", sidChip.scopeV[1], ptr, c2, scopeBg, gridCol);
+        drawScopeCanvas("scopeV2", sidChip.scopeV[2], ptr, c3, scopeBg, gridCol);
+        drawScopeCanvas("scopeMaster", sidChip.scopeM, ptr, primaryColor, scopeBg, gridCol, computeMasterGain());
+
+        const r = sidChip.regs;
+        const clk = sidChip.clock;
+        document.getElementById("noteV0").textContent = (r[4] & 1) ? sidFreqToNoteStr(r[0] | (r[1] << 8), clk) : "---";
+        document.getElementById("wfV0").textContent = `${decodeWfBadge(r[4])} $${r[4].toString(16).toUpperCase().padStart(2, "0")}`;
+        document.getElementById("pwV0").textContent = `PW ${Math.round(((r[2] | ((r[3] & 15) << 8)) / 4096) * 100)}%`;
+
+        document.getElementById("noteV1").textContent = (r[11] & 1) ? sidFreqToNoteStr(r[7] | (r[8] << 8), clk) : "---";
+        document.getElementById("wfV1").textContent = `${decodeWfBadge(r[11])} $${r[11].toString(16).toUpperCase().padStart(2, "0")}`;
+        document.getElementById("pwV1").textContent = `PW ${Math.round(((r[9] | ((r[10] & 15) << 8)) / 4096) * 100)}%`;
+
+        const isDrm = (r[18] & 0x80) !== 0;
+        document.getElementById("noteV2").textContent = isDrm ? "LFSR" : ((r[18] & 1) ? sidFreqToNoteStr(r[14] | (r[15] << 8), clk) : "---");
+        document.getElementById("wfV2").textContent = `${decodeWfBadge(r[18])} $${r[18].toString(16).toUpperCase().padStart(2, "0")}`;
+        document.getElementById("roleV2").textContent = isDrm ? "PERC" : "BASS";
+
+        const modes = [];
+        if (r[24] & 0x10) modes.push("LP");
+        if (r[24] & 0x20) modes.push("BP");
+        if (r[24] & 0x40) modes.push("HP");
+        const hz = Math.round(sidChip.lastCutoffHz || 900);
+        document.getElementById("filterReadout").textContent = `${modes.join("+") || "DRY"} • ${hz} Hz`;
+
+        if (!sidChip.manualFilter) {
+          document.getElementById("cutoffSlider").value = (r[21] & 7) | (r[22] << 3);
+          document.getElementById("resSlider").value = (r[23] >> 4) & 15;
+        }
+
+        for (let i = 0; i < 25; i++) {
+          const cell = document.getElementById("hexReg_" + i);
+          if (cell) cell.textContent = "$" + r[i].toString(16).toUpperCase().padStart(2, "0");
+        }
+      }
+
+      // Render scrolling GoatTracker pattern box
+      const tBox = document.getElementById("trackerRowsBox");
+      if (tBox && trackerLog.length > 0) {
+        tBox.innerHTML = trackerLog.map((row, idx) => {
+          const isCur = idx === trackerLog.length - 1;
+          const cls = isCur
+            ? "grid grid-cols-12 px-2 py-0.5 rounded bg-[var(--secondary)] font-bold text-[var(--primary)] border border-[var(--border)]"
+            : "grid grid-cols-12 px-2 py-0.5 text-[var(--muted-foreground)]";
+          return `<div class="${cls}">
+            <span class="col-span-2">${row.frm}</span>
+            <span class="col-span-3">${row.c1}</span>
+            <span class="col-span-3">${row.c2}</span>
+            <span class="col-span-4">${row.c3}</span>
+          </div>`;
+        }).join("");
+      }
+    }
+
+    unpackBundle().then(() => {
+      requestAnimationFrame(uiAnimationLoop);
+    });
+  </script>
+</body>
+</html>

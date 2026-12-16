@@ -1,0 +1,412 @@
+[
+  {
+    "ost_num": 1,
+    "title": "Title Theme",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 2,
+    "title": "Enter Ganondorf",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 3,
+    "title": "Deku Tree",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 4,
+    "title": "Fairy Flying",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 5,
+    "title": "House",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 6,
+    "title": "Kokiri Forest",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 7,
+    "title": "Open Treasure Box",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 8,
+    "title": "Item Catch",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 9,
+    "title": "Small Item Catch",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 10,
+    "title": "Shop",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 11,
+    "title": "Battle",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 12,
+    "title": "Inside the Deku Tree",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 13,
+    "title": "Boss Battle",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 14,
+    "title": "Boss Clear",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 15,
+    "title": "Heart Container Get",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 16,
+    "title": "Legend of Hyrule",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 17,
+    "title": "Spiritual Stone Get",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 18,
+    "title": "Fairy Ocarina Get",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 19,
+    "title": "Hyrule Field Main Theme",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 20,
+    "title": "Kaepora Gaebora\u2019s Theme",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 21,
+    "title": "Market",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 22,
+    "title": "Shooting Gallery",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 23,
+    "title": "Hyrule Castle Courtyard",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 24,
+    "title": "Enter Zelda",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 25,
+    "title": "Ocarina \u201cZelda\u2019s Lullaby\u201d",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 26,
+    "title": "Zelda\u2019s Theme",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 27,
+    "title": "Ocarina \u201cEpona\u2019s Song\u201d",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 28,
+    "title": "Lon Lon Ranch",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 29,
+    "title": "Mini Game",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 30,
+    "title": "Kakariko Village",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 31,
+    "title": "Ocarina \u201cSun\u2019s Song\u201d",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 32,
+    "title": "Hyrule Field Morning Theme",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 33,
+    "title": "Goron City",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 34,
+    "title": "Ocarina \u201cSaria\u2019s Song\u201d",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 35,
+    "title": "Lost Woods",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 36,
+    "title": "Dodongo\u2019s Cavern",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 37,
+    "title": "Middle Boss Battle",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 38,
+    "title": "Dinosaur Boss Battle",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 39,
+    "title": "Zora\u2019s Domain",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 40,
+    "title": "Great Fairy\u2019s Fountain",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 41,
+    "title": "Potion Shop",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 42,
+    "title": "Inside Jabu-Jabu\u2019s Belly",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 43,
+    "title": "Ocarina \u201cSong of Time\u201d",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 44,
+    "title": "Temple of Time",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 45,
+    "title": "Open Door of Temple of Time",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 46,
+    "title": "Master Sword",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 47,
+    "title": "Ganondorf\u2019s Theme",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 48,
+    "title": "Chamber of the Sages",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 49,
+    "title": "Medal Get Fanfare",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 50,
+    "title": "Sheik\u2019s Theme",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 51,
+    "title": "Horse Race",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 52,
+    "title": "Horse Race Goal",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 53,
+    "title": "Ingo\u2019s Theme",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 54,
+    "title": "Escape From Lon Lon Ranch",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 55,
+    "title": "Kakariko Village (orchestra version)",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 56,
+    "title": "Ocarina \u201cSong of Storms\u201d",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 57,
+    "title": "Windmill Hut",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 58,
+    "title": "Minuet of Woods",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 59,
+    "title": "Forest Temple",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 60,
+    "title": "Bolero of Fire",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 61,
+    "title": "Fire Temple",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 62,
+    "title": "Ice Cavern",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 63,
+    "title": "Serenade of Water",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 64,
+    "title": "Water Temple",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 65,
+    "title": "Nocturne of Shadow",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 66,
+    "title": "Prelude of Light",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 67,
+    "title": "Shadow Temple",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 68,
+    "title": "Gerudo Valley",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 69,
+    "title": "Spirit Temple",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 70,
+    "title": "Requiem of Spirit",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 71,
+    "title": "Kotake & Koume\u2019s Theme",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 72,
+    "title": "Meet Again Zelda",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 73,
+    "title": "Game Over",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 74,
+    "title": "Ganon\u2019s Castle Bridge",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 75,
+    "title": "Ganon\u2019s Castle Underground",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 76,
+    "title": "Inside Ganon\u2019s Castle",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 77,
+    "title": "Ganondorf Battle",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 78,
+    "title": "Escape From Ganon\u2019s Castle",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 79,
+    "title": "Last Battle",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 80,
+    "title": "Seal of Six Sages",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 81,
+    "title": "Ocarina of Time",
+    "official_duration_s": 0.0
+  },
+  {
+    "ost_num": 82,
+    "title": "End Credits",
+    "official_duration_s": 0.0
+  }
+]

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SID OF TIME // Complete 82-Track CBM-64 OST Deck</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-2.5 select-none">
+  <div class="bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-xl p-3.5 shadow-sm space-y-2.5">
+
+    <!-- Header Row -->
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">CBM-64 SID</span>
+        <span class="text-sm font-bold text-[var(--foreground)]">Ocarina of Time — Complete 82-Track OST</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button id="autoBtn" onclick="togAuto()" title="Toggle Auto-Advance Album vs Loop Single Track" class="px-2 py-1 rounded text-xs font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">AUTO</button>
+        <div class="flex items-center rounded-md border border-[var(--border)] overflow-hidden text-xs font-mono">
+          <button id="m6581" onclick="setChip('6581')" class="px-2 py-1 font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">6581</button>
+          <button id="m8580" onclick="setChip('8580')" class="px-2 py-1 font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">8580</button>
+        </div>
+        <button id="vBtn0" onclick="togMute(0)" title="Mute/Unmute Voice 1 (Lead)" class="px-2 py-1 rounded text-xs font-mono font-semibold bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)]">V1</button>
+        <button id="vBtn1" onclick="togMute(1)" title="Mute/Unmute Voice 2 (Harp &amp; 50Hz Arp)" class="px-2 py-1 rounded text-xs font-mono font-semibold bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)]">V2</button>
+        <button id="vBtn2" onclick="togMute(2)" title="Mute/Unmute Voice 3 (Bass &amp; Perc)" class="px-2 py-1 rounded text-xs font-mono font-semibold bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)]">V3</button>
+        <button onclick="dlSID()" title="Download Real 6502 .SID Binary" class="px-2 py-1 rounded text-xs font-mono font-semibold bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)] hover:opacity-80">&#8681; .SID</button>
+      </div>
+    </div>
+
+    <!-- Transport + Master Volume + Live Oscilloscope Row -->
+    <div class="flex items-center gap-2 bg-[var(--secondary)] border border-[var(--border)] rounded-lg p-2">
+      <button onclick="prevTrk()" title="Previous Track" class="px-2 py-1.5 rounded-lg bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] text-xs font-mono font-bold hover:opacity-80">|&lt;</button>
+      <button id="playBtn" onclick="togglePlay()" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold shrink-0 hover:opacity-90 transition">
+        &#9654; PLAY
+      </button>
+      <button onclick="nextTrk()" title="Next Track" class="px-2 py-1.5 rounded-lg bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] text-xs font-mono font-bold hover:opacity-80">&gt;|</button>
+      <div class="min-w-0 flex-1 space-y-1">
+        <div class="flex items-center justify-between gap-2">
+          <span id="curTitle" class="text-xs font-bold text-[var(--foreground)] truncate">01. Title Theme</span>
+          <span id="curTime" class="text-xs font-mono text-[var(--muted-foreground)] shrink-0">0:00 / 0:55</span>
+        </div>
+        <input id="scrubber" type="range" min="0" max="1000" value="0" oninput="seekTo(this.value)" class="w-full accent-[var(--primary)] h-1.5 cursor-pointer" />
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0 pl-1.5 border-l border-[var(--border)]">
+        <button id="muteMasterBtn" onclick="togMasterMute()" title="Mute / Unmute Master Volume" class="p-1 rounded bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] hover:opacity-80 transition">
+          <svg id="volIconOn" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          <svg id="volIconOff" class="w-3.5 h-3.5 hidden text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+        </button>
+        <input id="volSlider" type="range" min="0" max="100" value="85" title="Master Volume (85%)" oninput="setVol(this.value)" class="w-16 sm:w-20 accent-[var(--primary)] h-1.5 cursor-pointer" />
+      </div>
+      <canvas id="miniScope" width="112" height="40" class="w-24 h-10 rounded border border-[var(--border)] shrink-0 hidden md:block"></canvas>
+    </div>
+
+    <!-- Compact Search + Category Filter Bar -->
+    <div class="flex flex-wrap items-center gap-1.5">
+      <input id="qInput" type="text" placeholder="Search 82 tracks..." oninput="renderGrid()" class="px-2.5 py-1 rounded-md bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] text-xs w-36 sm:w-44 focus:outline-none focus:border-[var(--primary)]" />
+      <div id="catBar" class="flex flex-wrap items-center gap-1"></div>
+    </div>
+
+    <!-- Compact Scrollable 82-Track Grid (strictly <= 176px height so widget stays < 450px) -->
+    <div id="grid82" class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 max-h-44 overflow-y-auto pr-1"></div>
+
+    <!-- Active Technique Footer -->
+    <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <span id="techLine" class="font-mono truncate">PolyBLEP 50Hz PAL SID &bull; 82 Tracks &bull; 3 Voices ($D400–$D418)</span>
+      <span id="ramLine" class="font-mono shrink-0">$1000–$47BE</span>
+    </div>
+
+  </div>
+
+  <script>
+    const PACKED_GZIP_B64 = "__SID_BUNDLE_GZIP_B64__";
+    const PAL_CLOCK = 985248.0, PAL_FPS = 50.124542;
+    const ATT = [0.002,0.008,0.016,0.024,0.038,0.056,0.068,0.080,0.100,0.250,0.500,0.800,1.0,3.0,5.0,8.0];
+    const DEC = [0.006,0.024,0.048,0.072,0.114,0.168,0.204,0.240,0.300,0.750,1.500,2.400,3.0,9.0,15.0,24.0];
+    const CATS = ["All", "Overworld", "Towns", "Dungeons", "Battles", "Ocarina", "Cutscenes", "Fanfares"];
+
+    class MiniSID {
+      constructor(sr, model = "6581") {
+        this.sr = sr; this.model = model;
+        this.regs = new Uint8Array(25);
+        this.phase = new Float64Array(3);
+        this.lfsr = new Int32Array([0x7FFFF8, 0x7FFFF8, 0x7FFFF8]);
+        this.nOut = new Float32Array(3);
+        this.pb19 = new Uint8Array(3);
+        this.env = new Float32Array(3);
+        this.es = new Uint8Array(3);
+        this.pg = new Uint8Array(3);
+        this.mute = [false, false, false];
+        this.lp = 0; this.bp = 0; this.outLp = 0; this.dcX = 0; this.dcY = 0;
+        const rcCut = Math.min(12500.0, sr * 0.42);
+        this.outAlpha = 1.0 - Math.exp(-2.0 * Math.PI * rcCut / sr);
+        this.tap1Delay = Math.max(1, Math.floor(0.023 * sr));
+        this.echoLen = Math.max(this.tap1Delay + 2, Math.floor(0.039 * sr));
+        this.echoBuf = new Float32Array(this.echoLen);
+        this.echoPos = 0; this.echoLp = 0;
+        this.scope = new Float32Array(128); this.sp = 0;
+        this.att = ATT.map(t => 1.0 / Math.max(1.0, t * sr));
+        this.dec = DEC.map(t => Math.exp(-4.2 / Math.max(1.0, t * sr)));
+      }
+      reset() {
+        this.regs.fill(0); this.phase.fill(0);
+        this.lfsr.set([0x7FFFF8, 0x7FFFF8, 0x7FFFF8]);
+        this.nOut.fill(0); this.pb19.fill(0);
+        this.env.fill(0); this.es.fill(0); this.pg.fill(0);
+        this.lp = 0; this.bp = 0; this.outLp = 0; this.dcX = 0; this.dcY = 0;
+        this.echoBuf.fill(0); this.echoPos = 0; this.echoLp = 0;
+      }
+      writeReg(r, v) {
+        if (r < 0 || r >= 25) return;
+        v &= 0xFF; this.regs[r] = v;
+        if (r === 4 || r === 11 || r === 18) {
+          const ch = (r / 7) | 0, g = v & 1;
+          if (g && !this.pg[ch]) this.es[ch] = 1;
+          else if (!g && this.pg[ch]) this.es[ch] = 0;
+          this.pg[ch] = g;
+          if (v & 8) { this.phase[ch] = 0; this.lfsr[ch] = 0x7FFFF8; }
+        }
+      }
+      evalWf(ctrl, phn, dt, ipS, ipM, pw, n) {
+        const wf = ctrl & 0xF0; if (!wf) return 0.0;
+        let s = 0.0, acc = 1.0, act = false;
+        if (wf & 0x10) {
+          let tri;
+          if (ctrl & 4) {
+            const msb = ((ipS ^ ipM) >> 23) & 1;
+            tri = (2.0 * ((phn * 2.0) % 1.0) - 1.0) * (msb ? 1.0 : -1.0);
+          } else {
+            const ramp = phn < 0.5 ? (phn * 2.0) : (2.0 - phn * 2.0);
+            tri = ramp * 2.0 - 1.0;
+          }
+          s = tri; acc = (tri + 1.0) * 0.5; act = true;
+        }
+        if (wf & 0x20) {
+          let saw = 2.0 * phn - 1.0;
+          if (dt > 1e-9) {
+            if (phn < dt) { const x = phn / dt; saw -= (x + x - x * x - 1.0); }
+            else if (phn > 1.0 - dt) { const x = (phn - 1.0) / dt; saw -= (x * x + x + x + 1.0); }
+          }
+          if (act) { acc *= Math.max(0.0, Math.min(1.0, (saw + 1.0) * 0.5)); s = acc * 2.0 - 1.0; }
+          else { s = saw; acc = Math.max(0.0, Math.min(1.0, (saw + 1.0) * 0.5)); act = true; }
+        }
+        if (wf & 0x40) {
+          let pul = phn >= pw ? 1.0 : -1.0;
+          if (dt > 1e-9) {
+            if (phn < dt) { const x = phn / dt; pul -= (x + x - x * x - 1.0); }
+            else if (phn > 1.0 - dt) { const x = (phn - 1.0) / dt; pul -= (x * x + x + x + 1.0); }
+            let tpw = phn - pw;
+            if (tpw < 0.0) tpw += 1.0;
+            if (tpw < dt) { const x = tpw / dt; pul += (x + x - x * x - 1.0); }
+            else if (tpw > 1.0 - dt) { const x = (tpw - 1.0) / dt; pul += (x * x + x + x + 1.0); }
+          }
+          if (act) {
+            const gLvl = Math.max(0.0, Math.min(1.0, (pul + 1.0) * 0.5));
+            s = (acc * gLvl) * 2.0 - 1.0;
+          } else {
+            s = pul; act = true;
+          }
+        }
+        if (wf & 0x80) s = act ? s * n : n;
+        return s;
+      }
+      render(out, off, cnt) {
+        const r = this.regs, sr = this.sr, cps = PAL_CLOCK / sr, inv24 = 1.0 / 16777216.0;
+        const is6581 = this.model === "6581";
+        const f0 = (r[0]|(r[1]<<8))*cps, f1 = (r[7]|(r[8]<<8))*cps, f2 = (r[14]|(r[15]<<8))*cps;
+        const dt0 = f0 * inv24, dt1 = f1 * inv24, dt2 = f2 * inv24;
+        const pw0 = Math.max(0.03, Math.min(0.97, (r[2]|((r[3]&15)<<8))/4096.0));
+        const pw1 = Math.max(0.03, Math.min(0.97, (r[9]|((r[10]&15)<<8))/4096.0));
+        const pw2 = Math.max(0.03, Math.min(0.97, (r[16]|((r[17]&15)<<8))/4096.0));
+        const c0 = r[4], c1 = r[11], c2 = r[18];
+        const a0=this.att[r[5]>>4], d0=this.dec[r[5]&15], s0=((r[6]>>4)&15)/15.0, rl0=this.dec[r[6]&15];
+        const a1=this.att[r[12]>>4], d1=this.dec[r[12]&15], s1=((r[13]>>4)&15)/15.0, rl1=this.dec[r[13]&15];
+        const a2=this.att[r[19]>>4], d2=this.dec[r[19]&15], s2=((r[20]>>4)&15)/15.0, rl2=this.dec[r[20]&15];
+        const fcN = ((r[21]&7)|(r[22]<<3))/2047.0;
+        const cHz = is6581 ? (55.0 + 10500.0 * (0.5 - 0.5 * Math.cos(Math.PI * Math.pow(fcN, 1.15)))) : (35.0 + 11500.0 * Math.pow(fcN, 1.40));
+        const svfF = 2.0 * Math.sin(Math.PI * Math.min(cHz, sr * 0.40) / (sr * 2.0));
+        const res = (r[23]>>4)&15;
+        const svfQ = is6581 ? Math.max(0.32, 1.40 - (res/15.0)*1.02) : Math.max(0.24, 1.35 - (res/15.0)*1.06);
+        const fl0=!!(r[23]&1), fl1=!!(r[23]&2), fl2=!!(r[23]&4);
+        const mLP=!!(r[24]&16), mBP=!!(r[24]&32), mHP=!!(r[24]&64), v3Off=!!(r[24]&128), vol=(r[24]&15)/15.0;
+        const outAlpha = this.outAlpha, echoBuf = this.echoBuf, echoLen = this.echoLen, tap1Off = echoLen - this.tap1Delay;
+        let outLp = this.outLp, echoPos = this.echoPos, echoLp = this.echoLp;
+
+        for (let i = 0; i < cnt; i++) {
+          this.phase[0] += f0; let w0=false; if (this.phase[0]>=16777216){this.phase[0]-=16777216*((this.phase[0]*inv24)|0);w0=true;}
+          this.phase[1] += f1; let w1=false; if (this.phase[1]>=16777216){this.phase[1]-=16777216*((this.phase[1]*inv24)|0);w1=true;}
+          this.phase[2] += f2; let w2=false; if (this.phase[2]>=16777216){this.phase[2]-=16777216*((this.phase[2]*inv24)|0);w2=true;}
+          if (w2&&(c0&2)) this.phase[0]=0; if (w0&&(c1&2)) this.phase[1]=0; if (w1&&(c2&2)) this.phase[2]=0;
+          const ip0=this.phase[0]|0, ip1=this.phase[1]|0, ip2=this.phase[2]|0;
+
+          for (let v=0; v<3; v++) {
+            const ip = v===0?ip0:(v===1?ip1:ip2);
+            const b19 = (ip>>19)&1;
+            if (b19 && !this.pb19[v]) {
+              let l = this.lfsr[v];
+              l = ((l<<1) | (((l>>22)^(l>>17))&1)) & 0x7FFFFF;
+              this.lfsr[v] = l;
+              const nv = (((l>>20)&1)<<7)|(((l>>18)&1)<<6)|(((l>>14)&1)<<5)|(((l>>11)&1)<<4)|(((l>>9)&1)<<3)|(((l>>5)&1)<<2)|(((l>>2)&1)<<1)|(l&1);
+              this.nOut[v] = nv/127.5 - 1.0;
+            }
+            this.pb19[v] = b19;
+          }
+
+          if (this.es[0]===1){this.env[0]+=a0;if(this.env[0]>=1){this.env[0]=1;this.es[0]=2;}} else if(this.es[0]===2){this.env[0]=s0+(this.env[0]-s0)*d0;} else this.env[0]*=rl0;
+          if (this.es[1]===1){this.env[1]+=a1;if(this.env[1]>=1){this.env[1]=1;this.es[1]=2;}} else if(this.es[1]===2){this.env[1]=s1+(this.env[1]-s1)*d1;} else this.env[1]*=rl1;
+          if (this.es[2]===1){this.env[2]+=a2;if(this.env[2]>=1){this.env[2]=1;this.es[2]=2;}} else if(this.es[2]===2){this.env[2]=s2+(this.env[2]-s2)*d2;} else this.env[2]*=rl2;
+
+          const v0 = this.mute[0] ? 0 : this.evalWf(c0, this.phase[0]*inv24, dt0, ip0, ip2, pw0, this.nOut[0])*this.env[0];
+          const v1 = this.mute[1] ? 0 : this.evalWf(c1, this.phase[1]*inv24, dt1, ip1, ip0, pw1, this.nOut[1])*this.env[1];
+          const v2 = this.mute[2] ? 0 : this.evalWf(c2, this.phase[2]*inv24, dt2, ip2, ip1, pw2, this.nOut[2])*this.env[2];
+
+          let fIn=0, dry=0;
+          if (fl0) fIn+=v0; else dry+=v0;
+          if (fl1) fIn+=v1; else dry+=v1;
+          if (fl2) fIn+=v2; else if (!v3Off) dry+=v2;
+          if (is6581) fIn = Math.tanh(fIn*0.58+0.025)*1.45;
+
+          let hp = fIn - this.lp - svfQ*this.bp; this.bp += svfF*hp; this.lp += svfF*this.bp;
+          this.bp = Math.max(-2.8, Math.min(2.8, this.bp));
+          hp = fIn - this.lp - svfQ*this.bp; this.bp += svfF*hp; this.lp += svfF*this.bp;
+
+          let fo = 0; if (mLP) fo+=this.lp; if (mBP) fo+=this.bp; if (mHP) fo+=hp;
+          const rawMix = (dry + fo) * vol * 0.25;
+          outLp += outAlpha * (rawMix - outLp);
+
+          const t2 = echoBuf[echoPos];
+          let t1Idx = echoPos + tap1Off;
+          if (t1Idx >= echoLen) t1Idx -= echoLen;
+          const t1 = echoBuf[t1Idx];
+          echoLp += 0.30 * ((outLp + t2 * 0.22) - echoLp);
+          echoBuf[echoPos] = echoLp;
+          echoPos++;
+          if (echoPos >= echoLen) echoPos = 0;
+          const voiced = outLp + (t1 * 0.065 + t2 * 0.055);
+
+          const mix = is6581 ? Math.tanh(voiced*1.12)*0.92 : Math.tanh(voiced*0.98);
+          const y = mix - this.dcX + 0.997*this.dcY; this.dcX = mix; this.dcY = y;
+          out[off+i] = y;
+          if ((i & 7) === 0) { this.scope[this.sp] = y * 1.35; this.sp = (this.sp + 1) & 127; }
+        }
+        this.outLp = outLp; this.echoPos = echoPos; this.echoLp = echoLp;
+      }
+    }
+
+    let tracks = [], drv = null, curIdx = 0, playing = false, autoNext = true, pendingNext = false;
+    let activeCat = "All";
+    let ctx = null, chip = null, node = null, gainNode = null;
+    let masterVol = 0.85, masterMuted = false, prevVol = 0.85;
+    let sBytes = null, pc = 0, wait = 0, loopOff = 0, frm = 0, totFrm = 1, rem = 0;
+
+    function calcMasterGain() {
+      return masterMuted ? 0.0 : Math.pow(masterVol, 1.45) * 1.12;
+    }
+
+    function setVol(val) {
+      const v = Math.max(0, Math.min(100, Number(val)));
+      masterVol = v / 100;
+      if (v > 0) { masterMuted = false; prevVol = masterVol; }
+      else { masterMuted = true; }
+      syncVolUI();
+    }
+
+    function togMasterMute() {
+      if (masterMuted || masterVol === 0) {
+        masterMuted = false;
+        if (masterVol === 0) masterVol = prevVol > 0 ? prevVol : 0.85;
+      } else {
+        prevVol = masterVol;
+        masterMuted = true;
+      }
+      document.getElementById("volSlider").value = masterMuted ? 0 : Math.round(masterVol * 100);
+      syncVolUI();
+    }
+
+    function syncVolUI() {
+      if (gainNode && ctx) {
+        gainNode.gain.setTargetAtTime(calcMasterGain(), ctx.currentTime, 0.012);
+      }
+      const muted = masterMuted || masterVol === 0;
+      document.getElementById("volIconOn").classList.toggle("hidden", muted);
+      document.getElementById("volIconOff").classList.toggle("hidden", !muted);
+      document.getElementById("volSlider").title = `Master Volume (${muted ? "Muted" : Math.round(masterVol * 100) + "%"})`;
+    }
+
+    async function init() {
+      const bin = atob(PACKED_GZIP_B64);
+      const gz = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) gz[i] = bin.charCodeAt(i);
+      const buf = await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+      const dv = new DataView(buf), u8 = new Uint8Array(buf);
+      const mLen = dv.getUint32(0, true);
+      const meta = JSON.parse(new TextDecoder().decode(u8.subarray(4, 4 + mLen)));
+      const dLen = dv.getUint16(4 + mLen, true);
+      drv = u8.slice(6 + mLen, 6 + mLen + dLen);
+      const base = 6 + mLen + dLen;
+      tracks = meta.map(m => ({ ...m, stream: u8.slice(base + m.stream_offset, base + m.stream_offset + m.stream_length) }));
+
+      renderCats();
+      renderGrid();
+      sel(0, false);
+      requestAnimationFrame(loopUI);
+    }
+
+    function setCat(c) { activeCat = c; renderCats(); renderGrid(); }
+
+    function renderCats() {
+      const bar = document.getElementById("catBar");
+      bar.innerHTML = CATS.map(c => {
+        const cnt = c === "All" ? tracks.length : tracks.filter(t => t.category === c).length;
+        const on = c === activeCat;
+        const cls = on
+          ? "px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]"
+          : "px-2 py-0.5 rounded text-xs font-semibold bg-[var(--secondary)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)]";
+        return `<button onclick="setCat('${c}')" class="${cls}">${c}${c === "All" ? " (" + cnt + ")" : ""}</button>`;
+      }).join("");
+    }
+
+    function renderGrid() {
+      const q = (document.getElementById("qInput").value || "").trim().toLowerCase();
+      const g = document.getElementById("grid82");
+      g.innerHTML = tracks.map((t, i) => {
+        if (activeCat !== "All" && t.category !== activeCat) return "";
+        if (q && !(t.title.toLowerCase().includes(q) || t.num.includes(q) || t.model.includes(q) || (t.subtitle || "").toLowerCase().includes(q))) return "";
+        const on = i === curIdx;
+        const cls = on
+          ? "text-left px-2.5 py-1.5 rounded-lg border-2 border-[var(--primary)] bg-[var(--secondary)] transition flex items-center justify-between gap-1.5"
+          : "text-left px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition flex items-center justify-between gap-1.5";
+        return `
+          <button id="tb_${i}" onclick="sel(${i}, true)" class="${cls}">
+            <span class="text-xs font-semibold truncate"><span class="font-mono text-[var(--muted-foreground)] mr-1">${t.num}</span>${t.title}</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)] shrink-0">${fmt(t.duration_s)}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function ensureAudio() {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        ctx = new AC();
+        chip = new MiniSID(ctx.sampleRate, tracks[curIdx].model);
+        node = ctx.createScriptProcessor(2048, 0, 1);
+        node.onaudioprocess = (e) => {
+          const out = e.outputBuffer.getChannelData(0);
+          if (!playing) { chip.render(out, 0, out.length); return; }
+          const spf = ctx.sampleRate / PAL_FPS;
+          let w = 0;
+          while (w < out.length) {
+            if (rem <= 0) { stepFrm(); rem += spf; }
+            const n = Math.min(out.length - w, Math.max(1, Math.ceil(rem)));
+            chip.render(out, w, n);
+            w += n; rem -= n;
+          }
+        };
+        gainNode = ctx.createGain();
+        gainNode.gain.value = calcMasterGain();
+        node.connect(gainNode);
+        gainNode.connect(ctx.destination);
+      }
+      if (ctx.state === "suspended") ctx.resume();
+    }
+
+    function stepFrm(seeking = false) {
+      if (!sBytes) return;
+      if (wait > 0) wait--;
+      else {
+        let g = 0;
+        while (pc < sBytes.length && g++ < 200) {
+          const c = sBytes[pc++];
+          if (c === 0xFF) {
+            if (!seeking && autoNext) { pendingNext = true; pc = loopOff; break; }
+            pc = loopOff; frm = tracks[curIdx].loop_frame; continue;
+          }
+          if (c >= 0x80) { wait = c - 0x81; break; }
+          if (c >= 0x20) { const r = c - 0x20; chip.writeReg(r, sBytes[pc++]); chip.writeReg(r + 1, sBytes[pc++]); }
+          else chip.writeReg(c, sBytes[pc++]);
+        }
+      }
+      frm++;
+      if (frm >= totFrm) {
+        if (!seeking && autoNext) pendingNext = true;
+        else frm = tracks[curIdx].loop_frame;
+      }
+    }
+
+    function sel(i, auto) {
+      pendingNext = false;
+      curIdx = i; const t = tracks[i];
+      sBytes = t.stream; loopOff = t.loop_byte_offset;
+      pc = 0; wait = 0; frm = 0; totFrm = t.total_frames; rem = 0;
+      if (chip) chip.reset();
+      setChip(t.model);
+      document.getElementById("curTitle").textContent = `${t.num}. ${t.title}`;
+      document.getElementById("techLine").textContent = `${t.category} • ${t.techniques.join(" • ")}`;
+      document.getElementById("ramLine").textContent = `${t.c64_ram} (${t.model})`;
+      renderGrid();
+      const el = document.getElementById("tb_" + i);
+      if (el) el.scrollIntoView({ block: "nearest" });
+      if (auto) { ensureAudio(); playing = true; updPlay(); }
+    }
+
+    function prevTrk() { sel((curIdx - 1 + tracks.length) % tracks.length, playing); }
+    function nextTrk() { sel((curIdx + 1) % tracks.length, playing); }
+
+    function togAuto() {
+      autoNext = !autoNext;
+      const b = document.getElementById("autoBtn");
+      b.textContent = autoNext ? "AUTO" : "LOOP 1";
+      b.className = autoNext
+        ? "px-2 py-1 rounded text-xs font-mono font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]"
+        : "px-2 py-1 rounded text-xs font-mono font-semibold bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)]";
+    }
+
+    function togglePlay() {
+      ensureAudio(); playing = !playing;
+      if (!playing && chip) { chip.writeReg(4, chip.regs[4]&0xFE); chip.writeReg(11, chip.regs[11]&0xFE); chip.writeReg(18, chip.regs[18]&0xFE); }
+      updPlay();
+    }
+    function updPlay() { document.getElementById("playBtn").innerHTML = playing ? "&#10074;&#10074; PAUSE" : "&#9654; PLAY"; }
+
+    function setChip(m) {
+      if (chip) chip.model = m;
+      document.getElementById("m6581").className = m === "6581" ? "px-2 py-1 font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" : "px-2 py-1 font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]";
+      document.getElementById("m8580").className = m === "8580" ? "px-2 py-1 font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" : "px-2 py-1 font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]";
+    }
+
+    function togMute(v) {
+      ensureAudio(); chip.mute[v] = !chip.mute[v];
+      document.getElementById("vBtn" + v).className = chip.mute[v]
+        ? "px-2 py-1 rounded text-xs font-mono font-semibold bg-[var(--background)] text-[var(--muted-foreground)] line-through border border-[var(--border)]"
+        : "px-2 py-1 rounded text-xs font-mono font-semibold bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)]";
+    }
+
+    function seekTo(val) {
+      ensureAudio(); chip.reset(); pc = 0; wait = 0; frm = 0; pendingNext = false;
+      const target = Math.floor((Number(val) / 1000) * (totFrm - 1));
+      for (let k = 0; k < target; k++) stepFrm(true);
+    }
+
+    function dlSID() {
+      const t = tracks[curIdx]; if (!t || !drv) return;
+      const prg = new Uint8Array(drv.length + t.stream.length);
+      prg.set(drv, 0); prg.set(t.stream, drv.length);
+      const da = 0x1000 + (drv.length - 2), la = da + t.loop_byte_offset;
+      prg[9] = da & 255; prg[10] = da >> 8; prg[11] = la & 255; prg[12] = la >> 8;
+      const psid = new Uint8Array(0x7C + prg.length), dv = new DataView(psid.buffer);
+      psid.set([0x50,0x53,0x49,0x44]);
+      dv.setUint16(4,2); dv.setUint16(6,0x7C); dv.setUint16(10,0x1000); dv.setUint16(12,0x1003); dv.setUint16(14,1); dv.setUint16(16,1);
+      const ws = (o, s) => { for (let i=0;i<Math.min(31,s.length);i++) psid[o+i]=s.charCodeAt(i)&127; };
+      ws(0x16, t.title.slice(0,31)); ws(0x36, "Koji Kondo / CBM64 SID Remix"); ws(0x56, "2026 Hyrule Demoscene");
+      const m = chip ? chip.model : t.model;
+      dv.setUint16(0x76, 4 | (m === "6581" ? 16 : 32));
+      psid.set(prg, 0x7C);
+      const url = URL.createObjectURL(new Blob([psid], { type: "audio/prs.sid" }));
+      const a = document.createElement("a"); a.href = url; a.download = t.sid_file; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }
+
+    function fmt(s) { s = Math.max(0, Math.round(s)); return `${(s/60)|0}:${String(s%60).padStart(2,"0")}`; }
+
+    function loopUI() {
+      requestAnimationFrame(loopUI);
+      if (pendingNext && playing) {
+        pendingNext = false;
+        sel((curIdx + 1) % tracks.length, true);
+      }
+      document.getElementById("curTime").textContent = `${fmt(frm / PAL_FPS)} / ${fmt(totFrm / PAL_FPS)}`;
+      const sl = document.getElementById("scrubber");
+      if (document.activeElement !== sl && totFrm > 1) sl.value = Math.round((Math.min(frm, totFrm - 1) / (totFrm - 1)) * 1000);
+
+      const c = document.getElementById("miniScope");
+      if (c) {
+        const g = c.getContext("2d"), w = c.width, h = c.height;
+        const light = document.documentElement.classList.contains("light");
+        g.fillStyle = light ? "rgba(15,23,42,0.05)" : "rgba(0,0,0,0.28)";
+        g.fillRect(0, 0, w, h);
+        g.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim() || "#38bdf8";
+        g.lineWidth = 1.6; g.beginPath();
+        const scGain = calcMasterGain();
+        for (let i = 0; i < 128; i++) {
+          const v = (chip ? chip.scope[(chip.sp + i) & 127] : 0) * scGain;
+          const x = (i / 127) * w, y = h * 0.5 - Math.max(-0.95, Math.min(0.95, v)) * (h * 0.42);
+          if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+        }
+        g.stroke();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

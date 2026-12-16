@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+wav/
+mp3/
+ref_midi/
+ost_midi/
+build/app.html.gz
+build/web_bundle.json
+build/vg_*.mid
+dist/
